@@ -8,17 +8,19 @@
 import SwiftUI
 
 struct SecureInputField: View {
-    let title: String
-    let placeholder: String
+    var title: LocalizedStringKey?
+    let placeholder: LocalizedStringKey
     @Binding var text: String
     var showVisibilityToggle: Bool = true
+    var autofocus = false
+    var onSubmit: (() -> Void)? = nil
     
     @State private var isVisible = false
     @FocusState private var isFocused: Bool
     
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if !title.isEmpty {
+            if let title {
                 Text(title)
                     .font(.subheadline)
                     .fontWeight(.medium)
@@ -29,12 +31,14 @@ struct SecureInputField: View {
                     TextField(placeholder, text: $text)
                         .textFieldStyle(.plain)
                         .focused($isFocused)
+                        .onSubmit { onSubmit?() }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
                 } else {
                     SecureField(placeholder, text: $text)
                         .textFieldStyle(.plain)
                         .focused($isFocused)
+                        .onSubmit { onSubmit?() }
                         .padding(.horizontal, 12)
                         .padding(.vertical, 10)
                 }
@@ -55,6 +59,11 @@ struct SecureInputField: View {
                     .stroke(isFocused ? Color.moaiyAccentV2 : Color.secondary.opacity(0.3), lineWidth: 1)
             )
         }
+        .onAppear {
+            if autofocus {
+                isFocused = true
+            }
+        }
     }
 }
 
@@ -67,7 +76,6 @@ struct SecureInputField: View {
         )
         
         SecureInputField(
-            title: "",
             placeholder: "Passphrase",
             text: .constant("test123")
         )

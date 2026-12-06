@@ -60,13 +60,11 @@ struct KeySigningSheet: View {
             }
             
             // Passphrase input
-            VStack(alignment: .leading, spacing: 8) {
-                Text("sign_passphrase")
-                    .font(.headline)
-                
-                SecureField("sign_passphrase_placeholder", text: $passphrase)
-                    .textFieldStyle(.roundedBorder)
-            }
+            SecureInputField(
+                title: "sign_passphrase",
+                placeholder: "sign_passphrase_placeholder",
+                text: $passphrase
+            )
             
             // Trust level after signing
             VStack(alignment: .leading, spacing: 12) {

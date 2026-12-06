@@ -663,8 +663,10 @@ struct SubkeyManagementSheet: View {
                             .datePickerStyle(.compact)
                         }
 
-                        SecureField("subkey_passphrase_placeholder", text: $addSubkeyPassphrase)
-                            .textFieldStyle(.roundedBorder)
+                        SecureInputField(
+                            placeholder: "subkey_passphrase_placeholder",
+                            text: $addSubkeyPassphrase
+                        )
 
                         Button(action: addSubkey) {
                             if viewModel.isApplyingChanges {
@@ -712,8 +714,10 @@ struct SubkeyManagementSheet: View {
                                 .datePickerStyle(.compact)
                             }
 
-                            SecureField("subkey_passphrase_placeholder", text: $updatePassphrase)
-                                .textFieldStyle(.roundedBorder)
+                            SecureInputField(
+                                placeholder: "subkey_passphrase_placeholder",
+                                text: $updatePassphrase
+                            )
 
                             Picker("revocation_reason_title", selection: $revokeReason) {
                                 ForEach(RevocationReason.allCases) { reason in
@@ -1278,8 +1282,11 @@ struct RevocationCenterSheet: View {
                 TextField("revocation_description_placeholder", text: $reasonDescription)
                     .textFieldStyle(.roundedBorder)
 
-                SecureField("revocation_passphrase_placeholder", text: $passphrase)
-                    .textFieldStyle(.roundedBorder)
+                SecureInputField(
+                    title: "revocation_passphrase_placeholder",
+                    placeholder: "revocation_passphrase_placeholder",
+                    text: $passphrase
+                )
             }
             .padding(MoaiyUI.Spacing.md)
             .moaiyCardStyle()

@@ -242,7 +242,12 @@ struct ExpirationEditView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("edit_current_passphrase")
                     .font(.subheadline)
-                SecureField("edit_passphrase_placeholder", text: $passphrase)
+                SecureInputField(
+                    title: "edit_passphrase_placeholder",
+                    placeholder: "edit_passphrase_placeholder",
+                    text: $passphrase,
+                    showVisibilityToggle: true
+                )
                     .textFieldStyle(.roundedBorder)
             }
 
@@ -365,7 +370,12 @@ struct UserIDsEditView: View {
                 TextField("edit_email_placeholder", text: $newUserEmail)
                     .textFieldStyle(.roundedBorder)
 
-                SecureField("edit_passphrase_placeholder", text: $passphrase)
+                SecureInputField(
+                    title: "edit_passphrase_placeholder",
+                    placeholder: "edit_passphrase_placeholder",
+                    text: $passphrase,
+                    showVisibilityToggle: true
+                )
                     .textFieldStyle(.roundedBorder)
 
                 Button(action: addUserID) {
@@ -451,7 +461,11 @@ struct PassphraseEditView: View {
                 Text("edit_current_passphrase")
                     .font(.headline)
 
-                SecureField("edit_passphrase_placeholder", text: $currentPassphrase)
+                SecureInputField(
+                    title: "edit_current_passphrase",
+                    placeholder: "edit_passphrase_placeholder",
+                    text: $currentPassphrase
+                )
                     .textFieldStyle(.roundedBorder)
             }
 
@@ -460,10 +474,18 @@ struct PassphraseEditView: View {
                 Text("edit_new_passphrase")
                     .font(.headline)
 
-                SecureField("edit_new_passphrase_placeholder", text: $newPassphrase)
+                SecureInputField(
+                    title: "edit_new_passphrase",
+                    placeholder: "edit_new_passphrase_placeholder",
+                    text: $newPassphrase
+                )
                     .textFieldStyle(.roundedBorder)
 
-                SecureField("edit_confirm_passphrase_placeholder", text: $confirmPassphrase)
+                SecureInputField(
+                    title: "edit_confirm_passphrase_placeholder",
+                    placeholder: "edit_confirm_passphrase_placeholder",
+                    text: $confirmPassphrase
+                )
                     .textFieldStyle(.roundedBorder)
 
                 if !newPassphrase.isEmpty && newPassphrase != confirmPassphrase {
