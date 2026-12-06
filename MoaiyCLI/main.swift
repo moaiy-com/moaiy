@@ -10,7 +10,7 @@ import Darwin
 
 signal(SIGPIPE, SIG_IGN)
 
-let versionString = "1.0.5"
+let versionString = "1.0.6"
 
 struct CLIStatus: Codable {
     let version: String

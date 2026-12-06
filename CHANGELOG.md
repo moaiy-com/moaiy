@@ -7,6 +7,18 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-06
+
+### Changed
+- Bumped app marketing version to `1.0.6` and `CURRENT_PROJECT_VERSION` to `14`.
+- Free-path sheets use shared chrome and width tiers, and no longer force a tall minimum height. Short success stays in the sheet. Empty-passphrase create and encrypt-to-untrusted confirmations are warnings. Revoking a certificate or subkey asks for a destructive confirmation first.
+- Removed unused `FilterSheet`, `KeyStatisticsView`, `ExpirationReminderSettingsView`, `HowToView`, and the closed backup window. Help still opens `https://moaiy.com/doc/help`.
+
+### Changed (zh-Hans)
+- 将应用营销版本号升级至 `1.0.6`，工程构建版本号递增至 `14`。
+- 免费路径的面板使用统一骨架和宽度档，不再强行撑高。短成功留在当前面板内。空口令创建和向未信任收件人加密改为警告确认。生成或导入吊销证书、吊销子钥前先做破坏性确认。
+- 移除未使用的 `FilterSheet`、`KeyStatisticsView`、`ExpirationReminderSettingsView`、`HowToView`，以及默认关闭的备份窗口。帮助仍打开 `https://moaiy.com/doc/help`。
+
 ## [1.0.5] - 2026-11-26
 
 ### Changed
