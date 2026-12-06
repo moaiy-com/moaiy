@@ -341,7 +341,7 @@ private struct OperationPromptHostModifier: ViewModifier {
         content
             .modifier(PromptAlertHostModifier(alert: $alert))
             .sheet(isPresented: $isShowingOperationResults) {
-                OperationResultOverlay(
+                OperationResultSheet(
                     results: operationResults,
                     preferredOperation: preferredOperation,
                     onDismiss: {

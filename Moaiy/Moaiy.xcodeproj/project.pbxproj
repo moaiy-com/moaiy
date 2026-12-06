@@ -29,7 +29,7 @@
 		3A1000012F76000100000003 /* KeyCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000003 /* KeyCardView.swift */; };
 		3A1000012F76000100000004 /* DropZoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000004 /* DropZoneView.swift */; };
 		3A1000012F76000100000005 /* KeyActionMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000005 /* KeyActionMenu.swift */; };
-		3A1000012F76000100000006 /* OperationResultOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000006 /* OperationResultOverlay.swift */; };
+		3A1000012F76000100000006 /* OperationResultSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000006 /* OperationResultSheet.swift */; };
 		3A1000012F76000100000007 /* UploadToKeyserverSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000007 /* UploadToKeyserverSheet.swift */; };
 		3A1000012F76000100000008 /* PasswordInputSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000008 /* PasswordInputSheet.swift */; };
 		3A1000012F76000100000009 /* DeleteKeyOption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A2000012F76000100000009 /* DeleteKeyOption.swift */; };
@@ -89,7 +89,7 @@
 		3A2000012F76000100000003 /* KeyCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyCardView.swift; sourceTree = "<group>"; };
 		3A2000012F76000100000004 /* DropZoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropZoneView.swift; sourceTree = "<group>"; };
 		3A2000012F76000100000005 /* KeyActionMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyActionMenu.swift; sourceTree = "<group>"; };
-		3A2000012F76000100000006 /* OperationResultOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationResultOverlay.swift; sourceTree = "<group>"; };
+		3A2000012F76000100000006 /* OperationResultSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationResultSheet.swift; sourceTree = "<group>"; };
 		3A2000012F76000100000007 /* UploadToKeyserverSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadToKeyserverSheet.swift; sourceTree = "<group>"; };
 		3A2000012F76000100000008 /* PasswordInputSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordInputSheet.swift; sourceTree = "<group>"; };
 		3A2000012F76000100000009 /* DeleteKeyOption.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeleteKeyOption.swift; sourceTree = "<group>"; };
@@ -305,7 +305,7 @@
 				3A2000012F76000100000004 /* DropZoneView.swift */,
 				3A2000012F76000100000005 /* KeyActionMenu.swift */,
 				3A2000012F7600010000000B /* BatchGovernanceSheet.swift */,
-				3A2000012F76000100000006 /* OperationResultOverlay.swift */,
+				3A2000012F76000100000006 /* OperationResultSheet.swift */,
 				3A2000012F7600010000000A /* OperationPromptHost.swift */,
 				3A2000012F76000100000007 /* UploadToKeyserverSheet.swift */,
 				3A2000012F76000100000008 /* PasswordInputSheet.swift */,
@@ -588,7 +588,7 @@
 				3A1000012F76000100000004 /* DropZoneView.swift in Sources */,
 				3A1000012F76000100000005 /* KeyActionMenu.swift in Sources */,
 				3A1000012F7600010000000B /* BatchGovernanceSheet.swift in Sources */,
-				3A1000012F76000100000006 /* OperationResultOverlay.swift in Sources */,
+				3A1000012F76000100000006 /* OperationResultSheet.swift in Sources */,
 				3A1000012F7600010000000A /* OperationPromptHost.swift in Sources */,
 				3A1000012F76000100000007 /* UploadToKeyserverSheet.swift in Sources */,
 				3A1000012F76000100000008 /* PasswordInputSheet.swift in Sources */,
