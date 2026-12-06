@@ -29,7 +29,8 @@ struct ImportKeySheet: View {
     @State private var isImporting = false
     @State private var migrationResult: KeyMigrationResult?
     @State private var yubiKeyImportResult: SmartCardLearnResult?
-    @State private var promptAlert: PromptAlertContent?
+    @State private var importSuccessDetails: String?
+    @State private var inlineError: String?
 
     private let keyservers = Constants.GPG.supportedKeyservers
 
@@ -62,11 +63,20 @@ struct ImportKeySheet: View {
                 .buttonStyle(.plain)
             }
 
+            if let importSuccessDetails {
+                MoaiyOperationSuccess(
+                    title: "import_success_message",
+                    message: "import_key_description",
+                    detailText: importSuccessDetails,
+                    action: { dismiss() }
+                )
+            } else {
             adaptiveImportModePicker
             .onChange(of: importMode) { _, _ in
                 migrationResult = nil
                 yubiKeyImportResult = nil
-                promptAlert = nil
+                importSuccessDetails = nil
+                inlineError = nil
             }
 
             // Import source
@@ -76,12 +86,12 @@ struct ImportKeySheet: View {
                         if let fileURL = importedFileURL {
                             FilePreviewCard(url: fileURL) {
                                 importedFileURL = nil
-                                promptAlert = nil
+                                inlineError = nil
                             }
                         } else {
                             DropZoneView { url in
                                 importedFileURL = url
-                                promptAlert = nil
+                                inlineError = nil
                             }
                         }
                     } else if importMode == .keyserver {
@@ -91,7 +101,7 @@ struct ImportKeySheet: View {
                             keyservers: keyservers
                         )
                         .onChange(of: keyserverQuery) { _, _ in
-                            promptAlert = nil
+                            inlineError = nil
                         }
                     } else if importMode == .yubikey {
                         YubiKeyImportCard(isImporting: isImporting)
@@ -126,6 +136,10 @@ struct ImportKeySheet: View {
                 smartCardCompletionGuidanceBar(for: yubiKeyImportResult)
             }
 
+            if let inlineError {
+                MoaiyInlineNotice(tone: .error, message: inlineError)
+            }
+
             // Actions
             HStack(spacing: 12) {
                 Button("action_cancel") {
@@ -149,11 +163,11 @@ struct ImportKeySheet: View {
                 .controlSize(.large)
                 .disabled(!canImport || isImporting)
             }
+            }
         }
         .padding(MoaiyUI.Spacing.xxxl)
         .background(Color.moaiySurfaceBackground)
         .moaiySheetSize(.standard)
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
     @ViewBuilder
@@ -220,16 +234,17 @@ struct ImportKeySheet: View {
         guard let fileURL = importedFileURL else { return }
 
         isImporting = true
-        promptAlert = nil
+        inlineError = nil
+        importSuccessDetails = nil
 
         Task { @MainActor in
             do {
                 let result = try await viewModel.importKey(from: fileURL)
                 isImporting = false
-                showImportSuccessAlert(result)
+                showImportSuccess(result)
             } catch {
                 isImporting = false
-                showImportErrorAlert(error)
+                showImportError(error)
             }
         }
     }
@@ -239,7 +254,8 @@ struct ImportKeySheet: View {
         guard !query.isEmpty else { return }
 
         isImporting = true
-        promptAlert = nil
+        inlineError = nil
+        importSuccessDetails = nil
 
         Task { @MainActor in
             do {
@@ -248,10 +264,10 @@ struct ImportKeySheet: View {
                     keyserver: selectedKeyserver
                 )
                 isImporting = false
-                showImportSuccessAlert(result)
+                showImportSuccess(result)
             } catch {
                 isImporting = false
-                showImportErrorAlert(error)
+                showImportError(error)
             }
         }
     }
@@ -271,14 +287,15 @@ struct ImportKeySheet: View {
 
         systemKeyringURL = url
         migrationResult = nil
-        promptAlert = nil
+        inlineError = nil
     }
 
     private func importFromSystemKeyring() {
         guard let sourceURL = systemKeyringURL else { return }
 
         isImporting = true
-        promptAlert = nil
+        inlineError = nil
+        importSuccessDetails = nil
         migrationResult = nil
 
         Task { @MainActor in
@@ -288,14 +305,15 @@ struct ImportKeySheet: View {
                 isImporting = false
             } catch {
                 isImporting = false
-                showImportErrorAlert(error)
+                showImportError(error)
             }
         }
     }
 
     private func importFromYubiKey() {
         isImporting = true
-        promptAlert = nil
+        inlineError = nil
+        importSuccessDetails = nil
         migrationResult = nil
         yubiKeyImportResult = nil
 
@@ -304,76 +322,27 @@ struct ImportKeySheet: View {
                 let result = try await viewModel.importYubiKeyStubs()
                 yubiKeyImportResult = result
                 isImporting = false
-                if shouldDismissAfterYubiKeyImport(result) {
-                    showYubiKeyImportSuccessAlert(result)
-                } else {
-                    showYubiKeyPublicKeyGuidanceAlertIfNeeded(result)
-                }
             } catch {
                 isImporting = false
-                showImportErrorAlert(error)
+                showImportError(error)
             }
         }
     }
 
-    private func showImportSuccessAlert(_ result: KeyImportResult) {
+    private func showImportSuccess(_ result: KeyImportResult) {
         let details = String(
             format: AppLocalization.string("import_success_details"),
             locale: AppLocalization.locale,
             Int64(result.imported),
             Int64(result.unchanged)
         )
-        promptAlert = PromptAlertContent.success(
-            message: "\(AppLocalization.string("import_success_message"))\n\(details)"
-        )
+        inlineError = nil
+        importSuccessDetails = details
     }
 
-    private func showImportErrorAlert(_ error: Error) {
-        promptAlert = PromptAlertContent.failure(
-            context: .importKey,
-            error: error
-        )
-    }
-
-    private func showYubiKeyPublicKeyGuidanceAlertIfNeeded(_ result: SmartCardLearnResult) {
-        guard shouldShowYubiKeyPublicKeyGuidance(result) else {
-            return
-        }
-
-        var messageLines: [String] = []
-        if result.pendingPublicKeyCount > 0 {
-            messageLines.append(
-                String(
-                    format: AppLocalization.string("yubikey_import_completion_counts"),
-                    locale: AppLocalization.locale,
-                    Int64(result.completedPublicKeyCount),
-                    Int64(result.pendingPublicKeyCount)
-                )
-            )
-        }
-        messageLines.append(contentsOf: result.completionIssues.map(yubiKeyCompletionIssueMessage(for:)))
-        if shouldShowManualPublicKeyImportHint(for: result) {
-            messageLines.append(AppLocalization.string("yubikey_import_manual_pubkey_required"))
-        }
-        if messageLines.isEmpty {
-            messageLines.append(AppLocalization.string("yubikey_import_result_no_stubs"))
-        }
-        let message = messageLines.joined(separator: "\n")
-
-        promptAlert = PromptAlertContent(
-            title: yubiKeyCompletionGuidanceTitle(for: result.publicKeyCompletionLevel),
-            message: message,
-            actionTitle: "action_ok",
-            actionRole: .cancel,
-            onAcknowledge: nil,
-            secondaryActionTitle: "import_mode_from_keyserver",
-            secondaryActionRole: nil,
-            onSecondaryAction: {
-                moveToKeyserverImport(
-                    suggestedQuery: result.pendingPublicKeyFingerprints.first ?? result.importedStubs.first?.fingerprint
-                )
-            }
-        )
+    private func showImportError(_ error: Error) {
+        importSuccessDetails = nil
+        inlineError = UserFacingErrorMapper.message(for: error, context: .importKey)
     }
 
     private func shouldShowYubiKeyPublicKeyGuidance(_ result: SmartCardLearnResult) -> Bool {
@@ -381,39 +350,6 @@ struct ImportKeySheet: View {
             return true
         }
         return !result.completionIssues.isEmpty
-    }
-
-    private func shouldDismissAfterYubiKeyImport(_ result: SmartCardLearnResult) -> Bool {
-        result.publicKeyCompletionLevel == .complete && result.completionIssues.isEmpty
-    }
-
-    private func showYubiKeyImportSuccessAlert(_ result: SmartCardLearnResult) {
-        let summary = String(
-            format: AppLocalization.string("yubikey_import_result_summary"),
-            locale: AppLocalization.locale,
-            Int64(result.learnedStubCount),
-            result.cardSerialNumber
-        )
-        let completion = String(
-            format: AppLocalization.string("yubikey_import_completion_counts"),
-            locale: AppLocalization.locale,
-            Int64(result.completedPublicKeyCount),
-            Int64(result.pendingPublicKeyCount)
-        )
-
-        promptAlert = PromptAlertContent.success(
-            message: "\(summary)\n\(completion)",
-            title: LocalizedStringKey("yubikey_import_completion_complete_title"),
-            onAcknowledge: { dismiss() }
-        )
-    }
-
-    private func shouldShowManualPublicKeyImportHint(for result: SmartCardLearnResult) -> Bool {
-        guard result.pendingPublicKeyCount > 0 else {
-            return false
-        }
-        return result.completionIssues.contains(.missingPublicKeyURL)
-            || result.completionIssues.contains(.urlFetchFailed)
     }
 
     private func moveToKeyserverImport(suggestedQuery: String?) {

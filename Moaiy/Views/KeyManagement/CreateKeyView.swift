@@ -321,40 +321,26 @@ struct SuccessView: View {
     let onDone: () -> Void
 
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(.green)
-
-            Text("wizard_key_created")
-                .font(.title2)
-                .fontWeight(.semibold)
-
-            Text("wizard_key_created_description")
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-
+        MoaiyOperationSuccess(
+            title: "wizard_key_created",
+            message: "wizard_key_created_description",
+            action: onDone
+        ) {
             VStack(spacing: 8) {
                 Text("wizard_fingerprint")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.moaiyTextSecondary)
 
                 Text(fingerprint.formattedFingerprint())
                     .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(Color.moaiyTextPrimary)
                     .padding(12)
-                    .background(Color(nsColor: .controlBackgroundColor))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .frame(maxWidth: .infinity)
+                    .moaiyBannerStyle(tint: Color.moaiySuccess)
+                    .textSelection(.enabled)
             }
-
-            Button("action_done") {
-                onDone()
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
         }
     }
-
 }
 
 #Preview {

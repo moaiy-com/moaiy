@@ -17,9 +17,28 @@ struct KeySigningSheet: View {
     @State private var setTrustAfterSigning = true
     @State private var selectedTrustLevel: TrustLevel = .marginal
     @State private var isSigning = false
-    @State private var promptAlert: PromptAlertContent?
+    @State private var successDetail: String?
+    @State private var inlineError: String?
     
     var body: some View {
+        Group {
+            if let successDetail {
+                MoaiyOperationSuccess(
+                    title: "operation_success",
+                    message: "sign_key_subtitle",
+                    detailText: successDetail,
+                    action: { dismiss() }
+                )
+                .padding(MoaiyUI.Spacing.xxl)
+                .background(Color.moaiySurfaceBackground)
+            } else {
+                signingForm
+            }
+        }
+        .moaiySheetSize(.standard)
+    }
+
+    private var signingForm: some View {
         MoaiySheetChrome(
             title: "sign_key_title",
             subtitle: "sign_key_subtitle",
@@ -111,6 +130,10 @@ struct KeySigningSheet: View {
             }
             .padding(MoaiyUI.Spacing.md)
             .moaiyBannerStyle(tint: Color.moaiyInfo)
+
+            if let inlineError {
+                MoaiyInlineNotice(tone: .error, message: inlineError)
+            }
             }
         } footer: {
             HStack(spacing: 12) {
@@ -134,11 +157,9 @@ struct KeySigningSheet: View {
                 .keyboardShortcut(.defaultAction)
             }
         }
-        .moaiySheetSize(.standard)
         .onAppear {
             selectedSignerKey = viewModel.secretKeys.first
         }
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
     
     private func signKey() {
@@ -155,15 +176,11 @@ struct KeySigningSheet: View {
                 let successMessage = setTrustAfterSigning
                     ? AppLocalization.string("sign_success_message")
                     : AppLocalization.string("sign_success_message_no_trust_update")
-                promptAlert = PromptAlertContent.success(
-                    message: successMessage,
-                    onAcknowledge: { dismiss() }
-                )
+                inlineError = nil
+                successDetail = successMessage
             } catch {
-                promptAlert = PromptAlertContent.failure(
-                    context: .sign,
-                    error: error
-                )
+                successDetail = nil
+                inlineError = UserFacingErrorMapper.message(for: error, context: .sign)
             }
             isSigning = false
         }

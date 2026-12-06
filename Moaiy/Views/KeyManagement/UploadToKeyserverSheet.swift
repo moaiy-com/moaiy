@@ -163,21 +163,12 @@ struct UploadToKeyserverSheet: View {
     }
     
     private var successView: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(Color.moaiySuccess)
-            
-            Text("upload_success_title")
-                .font(.title2)
-                .fontWeight(.semibold)
-                .foregroundStyle(Color.moaiyTextPrimary)
-            
-            Text("upload_success_message")
-                .font(.body)
-                .foregroundStyle(Color.moaiyTextSecondary)
-                .multilineTextAlignment(.center)
-
+        MoaiyOperationSuccess(
+            title: "upload_success_title",
+            message: "upload_success_message",
+            actionTitle: "action_ok",
+            action: onSuccess
+        ) {
             HStack(spacing: 10) {
                 Image(systemName: "envelope.badge")
                     .foregroundStyle(Color.moaiyInfo)
@@ -189,12 +180,6 @@ struct UploadToKeyserverSheet: View {
             .padding(MoaiyUI.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .moaiyBannerStyle(tint: Color.moaiyInfo, cornerRadius: MoaiyUI.Radius.md)
-            
-            Button("action_ok") {
-                onSuccess()
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Color.moaiyAccentV2)
         }
     }
     

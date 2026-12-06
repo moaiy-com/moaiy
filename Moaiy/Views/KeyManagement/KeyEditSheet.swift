@@ -34,6 +34,7 @@ struct KeyEditSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var selectedTab: KeyEditTab = .expiration
+    @State private var inlineSuccess: String?
     @State private var promptAlert: PromptAlertContent?
 
     var body: some View {
@@ -70,30 +71,20 @@ struct KeyEditSheet: View {
             }
             .padding(.horizontal, 24)
 
+            if let inlineSuccess {
+                MoaiyInlineNotice(tone: .success, message: inlineSuccess)
+                    .padding(.horizontal, 24)
+            }
+
             // Tab content
             Group {
                 switch selectedTab {
                 case .expiration:
-                    ExpirationEditView(key: key, onSuccess: { message in
-                        promptAlert = PromptAlertContent.success(
-                            message: message,
-                            onAcknowledge: { dismiss() }
-                        )
-                    })
+                    ExpirationEditView(key: key, onSuccess: noteEditSuccess, onFailure: noteEditFailure)
                 case .userIds:
-                    UserIDsEditView(key: key, onSuccess: { message in
-                        promptAlert = PromptAlertContent.success(
-                            message: message,
-                            onAcknowledge: { dismiss() }
-                        )
-                    })
+                    UserIDsEditView(key: key, onSuccess: noteEditSuccess, onFailure: noteEditFailure)
                 case .passphrase:
-                    PassphraseEditView(key: key, onSuccess: { message in
-                        promptAlert = PromptAlertContent.success(
-                            message: message,
-                            onAcknowledge: { dismiss() }
-                        )
-                    })
+                    PassphraseEditView(key: key, onSuccess: noteEditSuccess, onFailure: noteEditFailure)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -101,6 +92,19 @@ struct KeyEditSheet: View {
         .background(Color.moaiySurfaceBackground)
         .moaiySheetSize(.management, maxHeight: 720)
         .moaiyPromptAlertHost(alert: $promptAlert)
+        .onChange(of: selectedTab) { _, _ in
+            inlineSuccess = nil
+        }
+    }
+
+    private func noteEditSuccess(_ message: String) {
+        promptAlert = nil
+        inlineSuccess = message
+    }
+
+    private func noteEditFailure(_ error: Error) {
+        inlineSuccess = nil
+        promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
     }
 
     private var segmentedTabPicker: some View {
@@ -143,13 +147,13 @@ struct KeyEditSheet: View {
 struct ExpirationEditView: View {
     let key: GPGKey
     let onSuccess: (String) -> Void
+    let onFailure: (Error) -> Void
     @Environment(KeyManagementViewModel.self) private var viewModel
 
     @State private var expirationOption: ExpirationOption = .never
     @State private var customDate = Calendar.current.date(byAdding: .year, value: 1, to: Date()) ?? Date()
     @State private var passphrase = ""
     @State private var isUpdating = false
-    @State private var promptAlert: PromptAlertContent?
 
     enum ExpirationOption: CaseIterable {
         case never
@@ -248,10 +252,8 @@ struct ExpirationEditView: View {
                     text: $passphrase,
                     showVisibilityToggle: true
                 )
-                    .textFieldStyle(.roundedBorder)
             }
 
-            Spacer()
 
             // Action button
             Button(action: updateExpiration) {
@@ -270,7 +272,6 @@ struct ExpirationEditView: View {
             .disabled(isUpdating)
         }
         .padding(MoaiyUI.Spacing.xxl)
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
     private func updateExpiration() {
@@ -300,10 +301,7 @@ struct ExpirationEditView: View {
                 passphrase = ""
                 onSuccess(AppLocalization.string("edit_expiration_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(
-                    context: .keyEdit,
-                    error: error
-                )
+                onFailure(error)
             }
             isUpdating = false
         }
@@ -315,13 +313,13 @@ struct ExpirationEditView: View {
 struct UserIDsEditView: View {
     let key: GPGKey
     let onSuccess: (String) -> Void
+    let onFailure: (Error) -> Void
     @Environment(KeyManagementViewModel.self) private var viewModel
 
     @State private var newUserName = ""
     @State private var newUserEmail = ""
     @State private var passphrase = ""
     @State private var isAdding = false
-    @State private var promptAlert: PromptAlertContent?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -376,7 +374,6 @@ struct UserIDsEditView: View {
                     text: $passphrase,
                     showVisibilityToggle: true
                 )
-                    .textFieldStyle(.roundedBorder)
 
                 Button(action: addUserID) {
                     if isAdding {
@@ -390,8 +387,6 @@ struct UserIDsEditView: View {
                 .tint(Color.moaiyAccentV2)
                 .disabled(newUserName.isEmpty || newUserEmail.isEmpty || isAdding)
             }
-
-            Spacer()
 
             // Info text
             HStack(spacing: 12) {
@@ -407,7 +402,6 @@ struct UserIDsEditView: View {
             .moaiyBannerStyle(tint: Color.moaiyInfo)
         }
         .padding(MoaiyUI.Spacing.xxl)
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
     private func addUserID() {
@@ -426,10 +420,7 @@ struct UserIDsEditView: View {
                 passphrase = ""
                 onSuccess(AppLocalization.string("edit_userid_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(
-                    context: .keyEdit,
-                    error: error
-                )
+                onFailure(error)
             }
             isAdding = false
         }
@@ -441,13 +432,13 @@ struct UserIDsEditView: View {
 struct PassphraseEditView: View {
     let key: GPGKey
     let onSuccess: (String) -> Void
+    let onFailure: (Error) -> Void
     @Environment(KeyManagementViewModel.self) private var viewModel
 
     @State private var currentPassphrase = ""
     @State private var newPassphrase = ""
     @State private var confirmPassphrase = ""
     @State private var isUpdating = false
-    @State private var promptAlert: PromptAlertContent?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -466,7 +457,6 @@ struct PassphraseEditView: View {
                     placeholder: "edit_passphrase_placeholder",
                     text: $currentPassphrase
                 )
-                    .textFieldStyle(.roundedBorder)
             }
 
             // New passphrase
@@ -479,14 +469,12 @@ struct PassphraseEditView: View {
                     placeholder: "edit_new_passphrase_placeholder",
                     text: $newPassphrase
                 )
-                    .textFieldStyle(.roundedBorder)
 
                 SecureInputField(
                     title: "edit_confirm_passphrase_placeholder",
                     placeholder: "edit_confirm_passphrase_placeholder",
                     text: $confirmPassphrase
                 )
-                    .textFieldStyle(.roundedBorder)
 
                 if !newPassphrase.isEmpty && newPassphrase != confirmPassphrase {
                     Text("edit_passphrase_mismatch")
@@ -494,8 +482,6 @@ struct PassphraseEditView: View {
                         .foregroundStyle(Color.moaiyError)
                 }
             }
-
-            Spacer()
 
             // Action button
             Button(action: updatePassphrase) {
@@ -514,7 +500,6 @@ struct PassphraseEditView: View {
             .disabled(newPassphrase.isEmpty || newPassphrase != confirmPassphrase || isUpdating)
         }
         .padding(MoaiyUI.Spacing.xxl)
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
     private func updatePassphrase() {
@@ -533,10 +518,7 @@ struct PassphraseEditView: View {
                 confirmPassphrase = ""
                 onSuccess(AppLocalization.string("edit_passphrase_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(
-                    context: .keyEdit,
-                    error: error
-                )
+                onFailure(error)
             }
             isUpdating = false
         }

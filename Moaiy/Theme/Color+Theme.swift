@@ -387,6 +387,7 @@ struct MoaiyInlineNotice: View {
 struct MoaiyOperationSuccess<Accessory: View>: View {
     let title: LocalizedStringKey
     let message: LocalizedStringKey
+    var detailText: String? = nil
     var actionTitle: LocalizedStringKey = "action_done"
     let action: () -> Void
     @ViewBuilder var accessory: () -> Accessory
@@ -407,6 +408,14 @@ struct MoaiyOperationSuccess<Accessory: View>: View {
                 .foregroundStyle(Color.moaiyTextSecondary)
                 .multilineTextAlignment(.center)
 
+            if let detailText, !detailText.isEmpty {
+                Text(detailText)
+                    .font(MoaiyUI.Typography.caption)
+                    .foregroundStyle(Color.moaiyTextSecondary)
+                    .multilineTextAlignment(.center)
+                    .textSelection(.enabled)
+            }
+
             accessory()
 
             Button(actionTitle, action: action)
@@ -423,12 +432,14 @@ extension MoaiyOperationSuccess where Accessory == EmptyView {
     init(
         title: LocalizedStringKey,
         message: LocalizedStringKey,
+        detailText: String? = nil,
         actionTitle: LocalizedStringKey = "action_done",
         action: @escaping () -> Void
     ) {
         self.init(
             title: title,
             message: message,
+            detailText: detailText,
             actionTitle: actionTitle,
             action: action
         ) {
