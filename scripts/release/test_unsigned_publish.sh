@@ -485,7 +485,8 @@ assert_fails_with "still draft" \
   --poll-interval 1
 
 echo "== version sync =="
-"$ROOT_DIR/scripts/release/check_version_sync.sh" --version 1.0.5 --allow-existing-tag >/dev/null
+# Live tree: MARKETING_VERSION and the CHANGELOG heading must match this version.
+"$ROOT_DIR/scripts/release/check_version_sync.sh" --version 1.0.6 --allow-existing-tag >/dev/null
 
 echo "== arm64-only orchestration after validation =="
 # Dry-run returns before the branch that aborted official run 45922919657.
