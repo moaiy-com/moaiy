@@ -465,7 +465,6 @@ struct KeyActionMenuAvailability {
     let hasSecretKey: Bool
     let isSmartCardStub: Bool
     let isKeySigningMenuEnabled: Bool
-    let isBackupRestoreMenuEnabled: Bool
     let isHardwareKeyAdvancedEnabled: Bool
     let isBatchGovernanceEnabled: Bool
     let isAuditExportEnabled: Bool
@@ -473,7 +472,6 @@ struct KeyActionMenuAvailability {
     init(
         key: GPGKey,
         isKeySigningMenuEnabled: Bool,
-        isBackupRestoreMenuEnabled: Bool = false,
         isHardwareKeyAdvancedEnabled: Bool = false,
         isBatchGovernanceEnabled: Bool = false,
         isAuditExportEnabled: Bool = false
@@ -481,7 +479,6 @@ struct KeyActionMenuAvailability {
         self.hasSecretKey = key.isSecret
         self.isSmartCardStub = key.isSmartCardStub
         self.isKeySigningMenuEnabled = isKeySigningMenuEnabled
-        self.isBackupRestoreMenuEnabled = isBackupRestoreMenuEnabled
         self.isHardwareKeyAdvancedEnabled = isHardwareKeyAdvancedEnabled
         self.isBatchGovernanceEnabled = isBatchGovernanceEnabled
         self.isAuditExportEnabled = isAuditExportEnabled
@@ -500,8 +497,6 @@ struct KeyActionMenuAvailability {
     var canUseAuditExport: Bool { hasSecretKey && !isSmartCardStub && isAuditExportEnabled }
     var showsSignKey: Bool { isKeySigningMenuEnabled }
     var showsExportPrivateKey: Bool { hasSecretKey && !isSmartCardStub }
-    // Reserved feature: keep backup/restore implementation, hide entry for now.
-    var showsBackupRestore: Bool { isBackupRestoreMenuEnabled }
 }
 
 struct KeyActionBatchResultPlanner {
@@ -939,10 +934,7 @@ struct KeyActionMenu: View {
     @State private var proRuntime: ProRuntime = AppState.shared.proRuntime
 
     @AppStorage(Constants.StorageKeys.enableKeySigningMenu) private var isKeySigningMenuEnabled = false
-    // Reserved feature: backup/restore flow is retained, only menu entry is hidden.
-    private let isBackupRestoreMenuEnabled = false
     @State private var showingUploadSheet = false
-    @State private var showingBackupSheet = false
     @State private var showingTrustSheet = false
     @State private var showingSigningSheet = false
     @State private var showingOwnerTrustSheet = false
@@ -982,7 +974,6 @@ struct KeyActionMenu: View {
         KeyActionMenuAvailability(
             key: key,
             isKeySigningMenuEnabled: isKeySigningMenuEnabled,
-            isBackupRestoreMenuEnabled: isBackupRestoreMenuEnabled,
             isHardwareKeyAdvancedEnabled: hardwareKeyAdvancedAvailability.isEnabled,
             isBatchGovernanceEnabled: batchGovernanceAvailability.isEnabled,
             isAuditExportEnabled: auditExportAvailability.isEnabled
@@ -1133,15 +1124,6 @@ struct KeyActionMenu: View {
                     showingUploadSheet = true
                 }) {
                     Label("upload_to_keyserver_title", systemImage: "cloud.fill")
-                }
-                // Keep this block in place so backup/restore can be re-enabled by toggling
-                // `isBackupRestoreMenuEnabled` without touching the flow implementation.
-                if availability.showsBackupRestore {
-                    Button(action: {
-                        showingBackupSheet = true
-                    }) {
-                        Label("backup_title", systemImage: "externaldrive.fill")
-                    }
                 }
             }
 
@@ -1303,11 +1285,6 @@ struct KeyActionMenu: View {
                 }
             )
             .environment(\.locale, AppLocalization.locale)
-        }
-        .sheet(isPresented: $showingBackupSheet) {
-            BackupManagerView()
-                .environment(viewModel)
-                .environment(\.locale, AppLocalization.locale)
         }
         .task {
             await refreshProAvailability()
@@ -1505,11 +1482,12 @@ struct KeyActionMenu: View {
     }
 
     private func encryptFromPicker() {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = true
-        panel.message = AppLocalization.string("drop_zone_hint")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                allowsMultipleSelection: true,
+                message: AppLocalization.string("drop_zone_hint")
+            )
+        )
 
         guard panel.runModal() == .OK else { return }
         let selectedURLs = panel.urls
@@ -1535,11 +1513,12 @@ struct KeyActionMenu: View {
             return
         }
 
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = true
-        panel.message = AppLocalization.string("drop_zone_hint")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                allowsMultipleSelection: true,
+                message: AppLocalization.string("drop_zone_hint")
+            )
+        )
 
         guard panel.runModal() == .OK else { return }
         let selectedURLs = panel.urls
@@ -1596,11 +1575,12 @@ struct KeyActionMenu: View {
     private func signDetachedFromPicker() {
         guard key.isSecret else { return }
 
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = true
-        panel.message = AppLocalization.string("sign_detached_file_picker_message")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                allowsMultipleSelection: true,
+                message: AppLocalization.string("sign_detached_file_picker_message")
+            )
+        )
 
         guard panel.runModal() == .OK else { return }
         let selectedURLs = panel.urls
@@ -1630,11 +1610,12 @@ struct KeyActionMenu: View {
     }
 
     private func verifyFromPicker() {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = true
-        panel.message = AppLocalization.string("verify_file_picker_message")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                allowsMultipleSelection: true,
+                message: AppLocalization.string("verify_file_picker_message")
+            )
+        )
 
         guard panel.runModal() == .OK else { return }
         let selectedURLs = panel.urls
@@ -1889,17 +1870,21 @@ struct KeyActionMenu: View {
     }
 
     private func presentExportPanel(defaultFileName: String) -> URL? {
-        let panel = NSSavePanel()
-        panel.allowedContentTypes = [.init(filenameExtension: "asc") ?? .data]
-        panel.nameFieldStringValue = defaultFileName
-        panel.message = AppLocalization.string("export_file_picker_message")
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(
+                defaultFileName: defaultFileName,
+                message: AppLocalization.string("export_file_picker_message"),
+                allowedExtensions: ["asc"]
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func presentFileOperationSavePanel(defaultFileName: String, preferredDirectory: URL) -> URL? {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = defaultFileName
-        panel.directoryURL = preferredDirectory
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(defaultFileName: defaultFileName),
+            directory: preferredDirectory
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 

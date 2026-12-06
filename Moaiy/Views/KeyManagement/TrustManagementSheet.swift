@@ -1325,19 +1325,24 @@ struct OwnerTrustTransferSheet: View {
     }
 
     private func presentOwnerTrustSavePanel() -> URL? {
-        let panel = NSSavePanel()
-        panel.title = AppLocalization.string("action_export_ownertrust")
-        panel.nameFieldStringValue = "ownertrust.txt"
-        panel.canCreateDirectories = true
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(
+                defaultFileName: "ownertrust.txt",
+                title: AppLocalization.string("action_export_ownertrust"),
+                allowedExtensions: ["txt"],
+                canCreateDirectories: true
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func presentOwnerTrustImportPanel() -> URL? {
-        let panel = NSOpenPanel()
-        panel.title = AppLocalization.string("action_import_ownertrust")
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                title: AppLocalization.string("action_import_ownertrust"),
+                allowedExtensions: ["txt"]
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 }
@@ -1504,19 +1509,24 @@ struct RevocationCenterSheet: View {
     }
 
     private func presentRevocationSavePanel() -> URL? {
-        let panel = NSSavePanel()
-        panel.title = AppLocalization.string("action_generate_revocation_certificate")
-        panel.nameFieldStringValue = "\(KeyActionFilePlanner.sanitizedKeyName(for: key.name))_revocation.asc"
-        panel.canCreateDirectories = true
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(
+                defaultFileName: "\(KeyActionFilePlanner.sanitizedKeyName(for: key.name))_revocation.asc",
+                title: AppLocalization.string("action_generate_revocation_certificate"),
+                allowedExtensions: ["asc"],
+                canCreateDirectories: true
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func presentRevocationImportPanel() -> URL? {
-        let panel = NSOpenPanel()
-        panel.title = AppLocalization.string("action_import_revocation_certificate")
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                title: AppLocalization.string("action_import_revocation_certificate"),
+                allowedExtensions: ["asc"]
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 }

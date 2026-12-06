@@ -273,13 +273,15 @@ struct ImportKeySheet: View {
     }
 
     private func chooseSystemKeyringFolder() {
-        let panel = NSOpenPanel()
-        panel.allowsMultipleSelection = false
-        panel.canChooseDirectories = true
-        panel.canChooseFiles = false
-        panel.directoryURL = GPGService.shared.systemGPGHomeURL.deletingLastPathComponent()
-        panel.message = AppLocalization.string("migration_keyring_picker_message")
-        panel.prompt = AppLocalization.string("action_select_external_keyring")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                canChooseFiles: false,
+                canChooseDirectories: true,
+                message: AppLocalization.string("migration_keyring_picker_message"),
+                prompt: AppLocalization.string("action_select_external_keyring")
+            ),
+            directory: GPGService.shared.systemGPGHomeURL.deletingLastPathComponent()
+        )
 
         guard panel.runModal() == .OK, let url = panel.url else {
             return
@@ -853,16 +855,12 @@ struct DropZoneView: View {
     }
     
     private func selectFile() {
-        let panel = NSOpenPanel()
-        panel.allowsMultipleSelection = false
-        panel.canChooseDirectories = false
-        panel.canChooseFiles = true
-        panel.allowedContentTypes = [
-            .init(filenameExtension: "asc") ?? .item,
-            .init(filenameExtension: "gpg") ?? .item,
-            .init(filenameExtension: "pgp") ?? .item
-        ]
-        panel.message = AppLocalization.string("import_file_picker_message")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                message: AppLocalization.string("import_file_picker_message"),
+                allowedExtensions: ["asc", "gpg", "pgp"]
+            )
+        )
         
         if panel.runModal() == .OK, let url = panel.url {
             onFileSelected(url)
