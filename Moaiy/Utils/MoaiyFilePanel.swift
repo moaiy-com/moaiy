@@ -43,7 +43,9 @@ enum MoaiyFilePanel {
         panel.message = options.message ?? ""
         panel.prompt = options.prompt ?? ""
         panel.directoryURL = directory
-        panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        if !options.allowedExtensions.isEmpty {
+            panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        }
     }
 
     static func makeSavePanel(_ options: SaveOptions, directory: URL? = nil) -> NSSavePanel {
@@ -58,7 +60,9 @@ enum MoaiyFilePanel {
         panel.title = options.title ?? ""
         panel.message = options.message ?? ""
         panel.directoryURL = directory
-        panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        if !options.allowedExtensions.isEmpty {
+            panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        }
     }
 
     private static func contentTypes(for extensions: [String]) -> [UTType] {
