@@ -154,6 +154,7 @@ struct SettingsView: View {
     }
     
     var body: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: MoaiyUI.Spacing.lg) {
                 VStack(alignment: .leading, spacing: MoaiyUI.Spacing.md) {
                     Text("section_general")
@@ -491,8 +492,9 @@ struct SettingsView: View {
         }
         .padding(MoaiyUI.Spacing.xxl)
         .frame(maxWidth: .infinity, alignment: .leading)
+        }
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 420, idealWidth: 560, maxWidth: 760)
+        .moaiySheetSize(.standard)
         .moaiyPromptAlertHost(alert: $promptAlert)
         .task {
             normalizeLanguageSelection()

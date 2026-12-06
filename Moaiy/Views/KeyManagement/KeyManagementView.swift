@@ -12,7 +12,8 @@ struct KeyManagementView: View {
     @State private var showingCreateKey = false
     @State private var showingImportKey = false
     @State private var keyToDelete: GPGKey?
-    @State private var promptAlert: PromptAlertContent?
+    @State private var deleteAlert: PromptAlertContent?
+    @State private var errorAlert: PromptAlertContent?
 
     init(viewModel: KeyManagementViewModel? = nil) {
         _viewModel = State(initialValue: viewModel ?? AppState.shared.keyManagement)
@@ -83,7 +84,8 @@ struct KeyManagementView: View {
                 .environment(viewModel)
                 .environment(\.locale, AppLocalization.locale)
         }
-        .moaiyPromptAlertHost(alert: $promptAlert)
+        .moaiyPromptAlertHost(alert: $deleteAlert)
+        .moaiyPromptAlertHost(alert: $errorAlert)
         .onAppear {
             syncPromptIfNeeded()
         }
@@ -99,12 +101,26 @@ struct KeyManagementView: View {
     }
 
     private func syncPromptIfNeeded() {
-        if let key = keyToDelete {
-            promptAlert = makeDeleteConfirmationPrompt(for: key)
-            return
-        }
+        let presented = KeyManagementPromptPlanner.presentedPrompt(
+            hasPendingDelete: keyToDelete != nil,
+            hasErrorMessage: viewModel.errorMessage != nil
+        )
 
-        updateErrorPromptIfNeeded()
+        switch presented {
+        case .deleteConfirmation:
+            if let key = keyToDelete, deleteAlert == nil {
+                deleteAlert = makeDeleteConfirmationPrompt(for: key)
+            }
+            // Hide the error alert without clearing viewModel.errorMessage.
+            // Its buttons, not onDismiss, clear the error.
+            errorAlert = nil
+        case .retryableError:
+            deleteAlert = nil
+            updateErrorPromptIfNeeded()
+        case .none:
+            deleteAlert = nil
+            errorAlert = nil
+        }
     }
 
     private func makeDeleteConfirmationPrompt(for key: GPGKey) -> PromptAlertContent {
@@ -137,11 +153,11 @@ struct KeyManagementView: View {
 
     private func updateErrorPromptIfNeeded() {
         guard let message = viewModel.errorMessage else {
-            promptAlert = nil
+            errorAlert = nil
             return
         }
 
-        promptAlert = PromptAlertContent.retryableFailure(
+        errorAlert = PromptAlertContent.retryableFailure(
             title: LocalizedStringKey(UserFacingErrorMapper.alertTitleKey(for: viewModel.errorContext)),
             message: message,
             onRetry: {
@@ -149,9 +165,6 @@ struct KeyManagementView: View {
                 Task { await viewModel.refresh() }
             },
             onCancel: {
-                viewModel.clearError()
-            },
-            onDismiss: {
                 viewModel.clearError()
             }
         )
