@@ -397,9 +397,7 @@ struct KeyCardView: View {
 
     private func presentUntrustedRecipientConfirmation(for detectedFiles: [DetectedFile]) {
         pendingDetectedFiles = detectedFiles
-        promptAlert = PromptAlertContent.destructiveConfirmation(
-            title: "encrypt_untrusted_recipient_title",
-            message: AppLocalization.string("encrypt_untrusted_recipient_message"),
+        promptAlert = PromptAlertContent.untrustedRecipientEncryptionConfirmation(
             onConfirm: {
                 let files = pendingDetectedFiles
                 pendingDetectedFiles = []

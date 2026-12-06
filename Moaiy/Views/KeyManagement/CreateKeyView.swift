@@ -243,10 +243,7 @@ struct CreateKeyView: View {
 
         errorMessage = nil
         if password.isEmpty {
-            promptAlert = PromptAlertContent.destructiveConfirmation(
-                title: "create_key_empty_passphrase_title",
-                message: AppLocalization.string("create_key_empty_passphrase_message"),
-                confirmTitle: "create_key_empty_passphrase_confirm",
+            promptAlert = PromptAlertContent.emptyPassphraseCreateConfirmation(
                 onConfirm: { createKey() }
             )
             return

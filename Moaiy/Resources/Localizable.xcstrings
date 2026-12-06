@@ -52569,6 +52569,432 @@
           }
         }
       }
+    },
+    "revocation_generate_confirm_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generate a Revocation Certificate?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "生成吊销证书？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Generar un certificado de revocación?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerar um certificado de revogação?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निरसन प्रमाणपत्र बनाएँ?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد إنشاء شهادة إبطال؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Générer un certificat de révocation ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufszertifikat erzeugen?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失効証明書を生成しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폐기 인증서를 생성할까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать сертификат отзыва?"
+          }
+        }
+      }
+    },
+    "revocation_generate_confirm_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This certificate can permanently revoke the key once it is published or imported. You still choose where to save the file."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该证书一经发布或导入，即可永久吊销此钥匙。你仍可选择文件的保存位置。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este certificado puede revocar la clave de forma permanente cuando se publique o se importe. Aún eliges dónde guardar el archivo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este certificado pode revogar a chave permanentemente quando for publicado ou importado. Você ainda escolhe onde salvar o arquivo."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "प्रकाशित या आयात होने के बाद यह प्रमाणपत्र कुंजी को स्थायी रूप से निरस्त कर सकता है। फ़ाइल कहाँ सहेजनी है, यह आप चुनते हैं।"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لهذه الشهادة إبطال المفتاح نهائيًا عند نشرها أو استيرادها. ما زال بإمكانك اختيار مكان حفظ الملف."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce certificat peut révoquer définitivement la clé une fois publié ou importé. Vous choisissez encore où enregistrer le fichier."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Zertifikat kann den Schlüssel dauerhaft widerrufen, sobald es veröffentlicht oder importiert wird. Den Speicherort wählen Sie weiterhin selbst."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この証明書は公開またはインポートされると、鍵を恒久的に失効できます。保存先は引き続き選べます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 인증서는 게시되거나 가져오는 순간 키를 영구적으로 폐기할 수 있습니다. 파일을 저장할 위치는 계속 직접 선택합니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Этот сертификат может навсегда отозвать ключ после публикации или импорта. Место сохранения файла вы по-прежнему выбираете сами."
+          }
+        }
+      }
+    },
+    "revocation_import_confirm_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import a Revocation Certificate?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入吊销证书？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Importar un certificado de revocación?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar um certificado de revogação?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निरसन प्रमाणपत्र आयात करें?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد استيراد شهادة إبطال؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer un certificat de révocation ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufszertifikat importieren?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失効証明書をインポートしますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폐기 인증서를 가져올까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импортировать сертификат отзыва?"
+          }
+        }
+      }
+    },
+    "revocation_import_confirm_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing this certificate revokes the key. This cannot be undone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入此证书会吊销该钥匙，且无法撤销。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar este certificado revoca la clave. Esta acción no se puede deshacer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar este certificado revoga a chave. Isso não pode ser desfeito."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस प्रमाणपत्र को आयात करने से कुंजी निरस्त हो जाती है। इसे पूर्ववत नहीं किया जा सकता।"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استيراد هذه الشهادة يُبطل المفتاح. لا يمكن التراجع عن ذلك."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer ce certificat révoque la clé. Cette action est irréversible."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Importieren dieses Zertifikats widerruft den Schlüssel. Das kann nicht rückgängig gemacht werden."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この証明書をインポートすると鍵が失効します。元に戻せません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 인증서를 가져오면 키가 폐기됩니다. 되돌릴 수 없습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Импорт этого сертификата отзывает ключ. Это нельзя отменить."
+          }
+        }
+      }
+    },
+    "subkey_revoke_confirm_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoke This Subkey?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "吊销此子钥？"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Revocar esta subclave?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revogar esta subchave?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह उपकुंजी निरस्त करें?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد إبطال هذا المفتاح الفرعي؟"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Révoquer cette sous-clé ?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Unterschlüssel widerrufen?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この副鍵を失効しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 하위 키를 폐기할까요?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отозвать этот подключ?"
+          }
+        }
+      }
+    },
+    "subkey_revoke_confirm_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revoking this subkey cannot be undone. Others will no longer trust it for encryption or signatures."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "吊销此子钥无法撤销。其他人将不再信任它用于加密或签名。"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revocar esta subclave no se puede deshacer. Los demás dejarán de confiar en ella para cifrar o firmar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revogar esta subchave não pode ser desfeito. Outras pessoas deixarão de confiar nela para criptografia ou assinaturas."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस उपकुंजी को निरस्त करना पूर्ववत नहीं किया जा सकता। अन्य लोग एन्क्रिप्शन या हस्ताक्षर के लिए इस पर भरोसा नहीं करेंगे।"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن التراجع عن إبطال هذا المفتاح الفرعي. لن يثق الآخرون به للتشفير أو التواقيع."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La révocation de cette sous-clé est irréversible. Les autres ne lui feront plus confiance pour le chiffrement ou les signatures."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Widerruf dieses Unterschlüssels kann nicht rückgängig gemacht werden. Andere vertrauen ihm danach nicht mehr für Verschlüsselung oder Signaturen."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この副鍵の失効は元に戻せません。他の人は暗号化や署名にこの副鍵を信頼しなくなります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 하위 키 폐기는 되돌릴 수 없습니다. 다른 사람은 암호화나 서명에 이 키를 더 이상 신뢰하지 않습니다."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отзыв этого подключа нельзя отменить. Другие перестанут доверять ему для шифрования и подписей."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

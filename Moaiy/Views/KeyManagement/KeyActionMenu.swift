@@ -1931,9 +1931,7 @@ struct KeyActionMenu: View {
 
     private func presentUntrustedRecipientConfirmation(for urls: [URL]) {
         pendingUntrustedEncryptURLs = urls
-        promptAlert = PromptAlertContent.destructiveConfirmation(
-            title: "encrypt_untrusted_recipient_title",
-            message: AppLocalization.string("encrypt_untrusted_recipient_message"),
+        promptAlert = PromptAlertContent.untrustedRecipientEncryptionConfirmation(
             onConfirm: {
                 let selectedURLs = pendingUntrustedEncryptURLs
                 pendingUntrustedEncryptURLs = []
