@@ -152,7 +152,7 @@ struct ImportKeySheet: View {
         }
         .padding(MoaiyUI.Spacing.xxxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 420, idealWidth: 540, maxWidth: 720)
+        .moaiySheetSize(.standard)
         .moaiyPromptAlertHost(alert: $promptAlert)
     }
 

@@ -34,7 +34,7 @@ struct UploadToKeyserverSheet: View {
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 400, idealWidth: 480, maxWidth: 620)
+        .moaiySheetSize(.standard)
     }
     
     private var headerView: some View {

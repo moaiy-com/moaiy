@@ -99,7 +99,7 @@ struct KeyEditSheet: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         }
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 560, idealWidth: 720, maxWidth: 980, minHeight: 500, idealHeight: 620, maxHeight: 900)
+        .moaiySheetSize(.management, maxHeight: 720)
         .moaiyPromptAlertHost(alert: $promptAlert)
     }
 

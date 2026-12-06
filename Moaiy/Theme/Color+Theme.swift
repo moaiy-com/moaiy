@@ -52,6 +52,37 @@ enum MoaiyUI {
         static let closeButton: CGFloat = 18
     }
 
+    /// Modal width tiers. Height hugs content: do not force a tall minHeight.
+    enum SheetTier {
+        case credential
+        case standard
+        case management
+
+        var minWidth: CGFloat {
+            switch self {
+            case .credential: return 360
+            case .standard: return 500
+            case .management: return 600
+            }
+        }
+
+        var idealWidth: CGFloat {
+            switch self {
+            case .credential: return 420
+            case .standard: return 580
+            case .management: return 720
+            }
+        }
+
+        var maxWidth: CGFloat {
+            switch self {
+            case .credential: return 520
+            case .standard: return 720
+            case .management: return 860
+            }
+        }
+    }
+
     static let animationFast: Double = 0.12
     static let animationNormal: Double = 0.18
 }
@@ -207,6 +238,16 @@ extension View {
         )
     }
 
+    /// Width tier for a sheet that hugs its content. `maxHeight` only caps a list.
+    func moaiySheetSize(_ tier: MoaiyUI.SheetTier, maxHeight: CGFloat? = nil) -> some View {
+        moaiyModalAdaptiveSize(
+            minWidth: tier.minWidth,
+            idealWidth: tier.idealWidth,
+            maxWidth: tier.maxWidth,
+            maxHeight: maxHeight
+        )
+    }
+
     /// Standard card surface for grouped sections inside modals.
     func moaiyModalCard(cornerRadius: CGFloat = MoaiyUI.Radius.lg) -> some View {
         padding(16)
@@ -249,5 +290,149 @@ extension View {
                     .stroke(tint.opacity(0.28), lineWidth: 1)
             )
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
+    }
+}
+
+/// Header, scrolling-or-hugging body, and a footer that stays outside the body.
+struct MoaiySheetChrome<Content: View, Footer: View>: View {
+    let title: LocalizedStringKey
+    var subtitle: LocalizedStringKey?
+    var isCloseDisabled = false
+    let onClose: () -> Void
+    @ViewBuilder var content: () -> Content
+    @ViewBuilder var footer: () -> Footer
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: MoaiyUI.Spacing.lg) {
+            HStack(alignment: .top, spacing: MoaiyUI.Spacing.md) {
+                VStack(alignment: .leading, spacing: MoaiyUI.Spacing.xs) {
+                    Text(title)
+                        .font(MoaiyUI.Typography.sheetTitle)
+                        .foregroundStyle(Color.moaiyTextPrimary)
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(MoaiyUI.Typography.sheetSubtitle)
+                            .foregroundStyle(Color.moaiyTextSecondary)
+                    }
+                }
+                Spacer(minLength: MoaiyUI.Spacing.sm)
+                Button(action: onClose) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: MoaiyUI.IconSize.closeButton))
+                        .foregroundStyle(Color.moaiyTextSecondary)
+                }
+                .buttonStyle(.plain)
+                .disabled(isCloseDisabled)
+            }
+
+            content()
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+
+            footer()
+        }
+        .padding(MoaiyUI.Spacing.xxl)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Color.moaiySurfaceBackground)
+    }
+}
+
+/// In-sheet status. Use this for field errors, short success, and FYI.
+/// Do not also present an alert for the same outcome.
+struct MoaiyInlineNotice: View {
+    enum Tone {
+        case info
+        case success
+        case warning
+        case error
+
+        var tint: Color {
+            switch self {
+            case .info: return .moaiyInfo
+            case .success: return .moaiySuccess
+            case .warning: return .moaiyWarning
+            case .error: return .moaiyError
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .info: return "info.circle.fill"
+            case .success: return "checkmark.circle.fill"
+            case .warning: return "exclamationmark.triangle.fill"
+            case .error: return "exclamationmark.triangle.fill"
+            }
+        }
+    }
+
+    let tone: Tone
+    let message: String
+
+    var body: some View {
+        HStack(alignment: .top, spacing: MoaiyUI.Spacing.sm) {
+            Image(systemName: tone.symbol)
+                .foregroundStyle(tone.tint)
+            Text(message)
+                .font(MoaiyUI.Typography.caption)
+                .foregroundStyle(Color.moaiyTextPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(MoaiyUI.Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .moaiyBannerStyle(tint: tone.tint)
+    }
+}
+
+/// Short success inside the sheet that produced it. One primary action, no alert.
+struct MoaiyOperationSuccess<Accessory: View>: View {
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey
+    var actionTitle: LocalizedStringKey = "action_done"
+    let action: () -> Void
+    @ViewBuilder var accessory: () -> Accessory
+
+    var body: some View {
+        VStack(spacing: MoaiyUI.Spacing.lg) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 64))
+                .foregroundStyle(Color.moaiySuccess)
+
+            Text(title)
+                .font(MoaiyUI.Typography.sheetTitle)
+                .foregroundStyle(Color.moaiyTextPrimary)
+                .multilineTextAlignment(.center)
+
+            Text(message)
+                .font(MoaiyUI.Typography.sheetBody)
+                .foregroundStyle(Color.moaiyTextSecondary)
+                .multilineTextAlignment(.center)
+
+            accessory()
+
+            Button(actionTitle, action: action)
+                .buttonStyle(.borderedProminent)
+                .tint(Color.moaiyAccentV2)
+                .controlSize(.large)
+                .keyboardShortcut(.defaultAction)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+extension MoaiyOperationSuccess where Accessory == EmptyView {
+    init(
+        title: LocalizedStringKey,
+        message: LocalizedStringKey,
+        actionTitle: LocalizedStringKey = "action_done",
+        action: @escaping () -> Void
+    ) {
+        self.init(
+            title: title,
+            message: message,
+            actionTitle: actionTitle,
+            action: action
+        ) {
+            EmptyView()
+        }
     }
 }

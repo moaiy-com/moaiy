@@ -49,7 +49,7 @@ struct CreateKeyView: View {
                     .padding(.bottom, 16)
             }
         }
-        .moaiyModalAdaptiveSize(minWidth: 500, idealWidth: 580, maxWidth: 720, minHeight: 520, idealHeight: 640)
+        .moaiySheetSize(.standard)
         .moaiyPromptAlertHost(alert: $promptAlert)
         .onAppear {
             syncSelectedKeyTypeFromDefaults()
@@ -144,8 +144,7 @@ struct CreateKeyView: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.blue.opacity(0.08))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .moaiyBannerStyle(tint: Color.moaiyInfo)
 
             if let error = errorMessage {
                 HStack(spacing: 12) {
@@ -157,8 +156,7 @@ struct CreateKeyView: View {
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.red.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .moaiyBannerStyle(tint: Color.moaiyError)
             }
         }
     }

@@ -20,30 +20,13 @@ struct KeySigningSheet: View {
     @State private var promptAlert: PromptAlertContent?
     
     var body: some View {
-        VStack(spacing: MoaiyUI.Spacing.xxl) {
-            // Header
-            HStack {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("sign_key_title")
-                        .font(.title2)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Color.moaiyTextPrimary)
-                    Text("sign_key_subtitle")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.moaiyTextSecondary)
-                }
-                
-                Spacer()
-                
-                Button(action: { dismiss() }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(Color.moaiyTextSecondary)
-                }
-                .buttonStyle(.plain)
-            }
-            
-            // Key to sign info
+        MoaiySheetChrome(
+            title: "sign_key_title",
+            subtitle: "sign_key_subtitle",
+            isCloseDisabled: isSigning,
+            onClose: { dismiss() }
+        ) {
+            VStack(alignment: .leading, spacing: MoaiyUI.Spacing.lg) {
             KeyInfoCard(key: keyToSign)
             
             // Signer key selection
@@ -130,10 +113,8 @@ struct KeySigningSheet: View {
             }
             .padding(MoaiyUI.Spacing.md)
             .moaiyBannerStyle(tint: Color.moaiyInfo)
-            
-            Spacer()
-            
-            // Action buttons
+            }
+        } footer: {
             HStack(spacing: 12) {
                 Button("action_cancel") {
                     dismiss()
@@ -155,9 +136,7 @@ struct KeySigningSheet: View {
                 .keyboardShortcut(.defaultAction)
             }
         }
-        .padding(MoaiyUI.Spacing.xxl)
-        .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 500, idealWidth: 580, maxWidth: 720, minHeight: 560, idealHeight: 660)
+        .moaiySheetSize(.standard)
         .onAppear {
             selectedSignerKey = viewModel.secretKeys.first
         }

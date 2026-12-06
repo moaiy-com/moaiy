@@ -101,7 +101,7 @@ struct CredentialInputSheet<SubtitleContent: View, InputContent: View>: View {
         }
         .padding(MoaiyUI.Spacing.xxxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 360, idealWidth: 420, maxWidth: 520)
+        .moaiySheetSize(.credential)
     }
 }
 

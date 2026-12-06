@@ -106,7 +106,7 @@ struct TrustManagementSheet: View {
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 500, idealWidth: 600, maxWidth: 720, minHeight: 560, idealHeight: 680, maxHeight: 860)
+        .moaiySheetSize(.standard, maxHeight: 720)
         .task {
             await loadTrustDetails()
         }
@@ -778,7 +778,7 @@ struct SubkeyManagementSheet: View {
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 600, idealWidth: 760, maxWidth: 980, minHeight: 560, idealHeight: 720, maxHeight: 920)
+        .moaiySheetSize(.management, maxHeight: 720)
         .task {
             await viewModel.loadSubkeys(for: key)
         }
@@ -1163,12 +1163,10 @@ struct OwnerTrustTransferSheet: View {
             }
             .padding(MoaiyUI.Spacing.md)
             .moaiyCardStyle()
-
-            Spacer()
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 520, idealWidth: 620, maxWidth: 760, minHeight: 420, idealHeight: 520, maxHeight: 700)
+        .moaiySheetSize(.standard)
         .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
@@ -1310,12 +1308,10 @@ struct RevocationCenterSheet: View {
                 .buttonStyle(.bordered)
                 .disabled(isGenerating || isImporting)
             }
-
-            Spacer()
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 560, idealWidth: 700, maxWidth: 860, minHeight: 480, idealHeight: 620, maxHeight: 840)
+        .moaiySheetSize(.management)
         .moaiyPromptAlertHost(alert: $promptAlert)
     }
 
