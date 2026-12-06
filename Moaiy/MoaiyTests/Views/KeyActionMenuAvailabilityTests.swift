@@ -12,43 +12,6 @@ import Testing
 @Suite("Key Action Menu Availability Tests")
 struct KeyActionMenuAvailabilityTests {
 
-    @Test("Backup/Restore menu stays hidden for public key by default")
-    func backupMenuHidden_forPublicKeyByDefault() {
-        let availability = KeyActionMenuAvailability(
-            key: makeKey(isSecret: false),
-            isKeySigningMenuEnabled: false
-        )
-
-        #expect(!availability.showsBackupRestore)
-    }
-
-    @Test("Backup/Restore menu stays hidden for secret key by default")
-    func backupMenuHidden_forSecretKeyByDefault() {
-        let availability = KeyActionMenuAvailability(
-            key: makeKey(isSecret: true),
-            isKeySigningMenuEnabled: false
-        )
-
-        #expect(!availability.showsBackupRestore)
-    }
-
-    @Test("Backup/Restore menu visibility follows feature flag")
-    func backupMenuVisibility_followsFeatureFlag() {
-        let disabledAvailability = KeyActionMenuAvailability(
-            key: makeKey(isSecret: true),
-            isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false
-        )
-        #expect(!disabledAvailability.showsBackupRestore)
-
-        let enabledAvailability = KeyActionMenuAvailability(
-            key: makeKey(isSecret: true),
-            isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: true
-        )
-        #expect(enabledAvailability.showsBackupRestore)
-    }
-
     @Test("Private export hidden when key has no secret material")
     func privateExportHidden_forPublicKey() {
         let availability = KeyActionMenuAvailability(
@@ -131,7 +94,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: false
         )
 
@@ -143,7 +105,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true, secretMaterial: .localSecret),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: true
         )
 
@@ -155,7 +116,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true, secretMaterial: .localSecret),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: false,
             isBatchGovernanceEnabled: false
         )
@@ -168,7 +128,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true, secretMaterial: .localSecret),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: false,
             isBatchGovernanceEnabled: true
         )
@@ -181,7 +140,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true, secretMaterial: .localSecret),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: false,
             isBatchGovernanceEnabled: false,
             isAuditExportEnabled: false
@@ -195,7 +153,6 @@ struct KeyActionMenuAvailabilityTests {
         let availability = KeyActionMenuAvailability(
             key: makeKey(isSecret: true, secretMaterial: .localSecret),
             isKeySigningMenuEnabled: false,
-            isBackupRestoreMenuEnabled: false,
             isHardwareKeyAdvancedEnabled: false,
             isBatchGovernanceEnabled: false,
             isAuditExportEnabled: true
