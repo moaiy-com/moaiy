@@ -9,6 +9,7 @@ import Testing
 @testable import Moaiy
 
 #if os(macOS)
+import AppKit
 @Suite("File Panel Factory Tests")
 struct MoaiyFilePanelTests {
 
