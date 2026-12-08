@@ -114,6 +114,8 @@ copy_gpg_executables() {
     for exe in "${executables[@]}"; do
         if [ -f "$gpg_bin/$exe" ]; then
             cp "$gpg_bin/$exe" "$TEMP_BUNDLE/bin/"
+            # Homebrew bottles are often mode 0555. install_name_tool needs a writable Mach-O.
+            chmod u+w "$TEMP_BUNDLE/bin/$exe"
             chmod +x "$TEMP_BUNDLE/bin/$exe"
             success "Copied: $exe"
             ((copied_count+=1))
@@ -134,6 +136,7 @@ copy_gpg_executables() {
     fi
     if [ -n "$scdaemon_src" ] && [ -f "$scdaemon_src" ]; then
         cp "$scdaemon_src" "$TEMP_BUNDLE/bin/scdaemon"
+        chmod u+w "$TEMP_BUNDLE/bin/scdaemon"
         chmod +x "$TEMP_BUNDLE/bin/scdaemon"
         success "Copied: scdaemon"
     else
@@ -175,7 +178,13 @@ copy_libraries() {
         fi
         
         if [ -n "$actual_path" ] && [ -f "$actual_path" ]; then
+            # Several helpers link the same dylib. Bottles ship mode 0444, so a
+            # second cp onto an existing copy fails with EACCES under set -e.
+            if [ -f "$TEMP_BUNDLE/lib/$lib_name" ]; then
+                continue
+            fi
             cp "$actual_path" "$TEMP_BUNDLE/lib/$lib_name"
+            chmod u+w "$TEMP_BUNDLE/lib/$lib_name"
             success "Copied: $lib_name"
             ((lib_count+=1))
         else
@@ -207,6 +216,7 @@ copy_libraries() {
                 # Check if already copied
                 if [ ! -f "$TEMP_BUNDLE/lib/$target_name" ]; then
                     cp "$lib_path" "$TEMP_BUNDLE/lib/$target_name"
+                    chmod u+w "$TEMP_BUNDLE/lib/$target_name"
                     success "Copied: $target_name"
                     ((lib_count+=1))
                 fi
