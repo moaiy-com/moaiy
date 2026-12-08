@@ -1672,7 +1672,7 @@ final class GPGService: SubkeyManaging {
 
     nonisolated static func validatePostQuantumHybridGenerationSupport(capabilities: GPGCapabilities) throws {
         guard capabilities.supportsKyber else {
-            throw GPGError.unsupportedKeyType("Kyber-768")
+            throw GPGError.unsupportedKeyType("ML-KEM-768 + Brainpool")
         }
     }
 
@@ -5687,7 +5687,8 @@ enum RevocationReason: String, CaseIterable, Identifiable {
 
 enum GPGCommandBuilder {
     /// GnuPG 2.5.23+ switch that lets `gpg` read RFC 9980 structures.
-    /// It is not a generation mode. Moaiy still creates LibrePGP `pqc` / Kyber-768 keys.
+    /// It is not a generation mode. Moaiy still creates LibrePGP `pqc` keys:
+    /// Brainpool P-384 signing primary plus `ky768_bp256` (ML-KEM-768 + Brainpool P-256).
     static let rfc9980ReadOption = "--allow-9980"
 
     private static let keyGenerationOptions: Set<String> = [

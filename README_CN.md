@@ -8,8 +8,8 @@ Moaiy 是一个开源的 macOS 原生应用，专注于加密与恢复工作流�
 
 **[English Version](./README.md)**
 
-当前稳定版本：`v1.0.6`
-当前发布重点：大文件流式加解密管道、系统钥匙串与 Touch ID 口令集成、`moaiy` 命令行伴侣工具，以及 Kyber-768 混合抗量子加密
+当前稳定版本：`v1.0.7`
+当前发布重点：大文件流式加解密管道、系统钥匙串与 Touch ID 口令集成、`moaiy` 命令行伴侣工具，以及 ML-KEM-768 + Brainpool 混合抗量子加密
 
 ## 应用截图
 
@@ -23,18 +23,18 @@ Moaiy v1.0.0 正式发布首个 GA 稳定版，引入恒定低内存开销的流
 - **沙盒安全的原地覆盖机制（`commitStagedFile`）**：通过 POSIX `statfs` 预检扣除被覆盖文件后的净需磁盘空间，采用 `open(O_WRONLY)` 权限预检、容器回滚备份（`original.bak` 清零销毁）以及 `ftruncate` + 流式写入 + `fsync` 原地覆盖，在保留 `NSSavePanel` 沙盒授权与目标文件 inode 的同时确保任何权限或 I/O 异常下原文件零丢失。
 - **系统钥匙串与 Touch ID 集成（`KeychainService`）**：基于 macOS Data Protection Keychain 与 `LocalAuthentication`（`.userPresence`）安全存取私钥口令，支持 Touch ID、Apple Watch 与系统密码回退，并提供单次子进程调用的主钥/子钥指纹解析（`resolvePrimaryFingerprint`）。
 - **内存清零与临时文件生命周期管理（`SecureMemory` & `TransientFileRegistry`）**：通过 Darwin `memset_s` 在释放时清零敏感字节缓冲区，并在应用正常退出（`willTerminateNotification`）或启动自检时自动清零覆写并清理暂存目录。
-- **命令行伴侣工具（`moaiy`）**：新增独立 `MoaiyCLI` 可执行程序，完整支持 `status`（含 Kyber-768 抗量子算法检测）、`list-keys`、`encrypt` 与 `decrypt` 子命令。
-- **内置抗量子混合加密支持（`v0.9.0`+）**：内置 GnuPG 2.5.21 运行时（`gpg.bundle`），原生支持生成和使用 Kyber-768 混合 OpenPGP 密钥及传统 ECC / RSA-4096 密钥。
+- **命令行伴侣工具（`moaiy`）**：新增独立 `MoaiyCLI` 可执行程序，完整支持 `status`（含 ML-KEM-768 + Brainpool 抗量子算法检测）、`list-keys`、`encrypt` 与 `decrypt` 子命令。
+- **内置抗量子混合加密支持（`v0.9.0`+）**：内置 GnuPG 2.5.21 运行时（`gpg.bundle`），原生支持生成和使用 ML-KEM-768 + Brainpool 混合 OpenPGP 密钥及传统 ECC / RSA-4096 密钥。
 
 ## 功能特性
 
-- 生成、导入、导出和删除密钥（支持 ECC、RSA-4096、RSA-2048 与 Kyber-768 混合抗量子密钥）
+- 生成、导入、导出和删除密钥（支持 ECC、RSA-4096、RSA-2048 与 ML-KEM-768 + Brainpool 混合抗量子密钥）
 - 文本加解密与恒定低内存的大文件流式加解密
 - macOS 系统钥匙串与 Touch ID 私钥口令安全托管
 - 独立 `moaiy` 命令行伴侣工具，便于终端与自动化脚本调用
 - 信任管理、子密钥生命周期管理、Ownertrust 导出/导入、吊销证书与密钥签名流程
 - 备份与恢复工作流（含完整性校验）
-- 内置 GnuPG 2.5.24 运行时（`gpg.bundle`，Apple Silicon），无需外部依赖即可在 macOS 沙盒中开箱即用。默认抗量子密钥生成仍为 LibrePGP Kyber-768。
+- 内置 GnuPG 2.5.24 运行时（`gpg.bundle`，Apple Silicon），无需外部依赖即可在 macOS 沙盒中开箱即用。默认抗量子密钥生成仍为 LibrePGP ML-KEM-768 + Brainpool。
 
 ## 环境要求
 

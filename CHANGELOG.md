@@ -7,15 +7,19 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
 ### Changed
+- Bumped app marketing version to `1.0.7` and `CURRENT_PROJECT_VERSION` to `15`.
 - Rebuilt the bundled Apple Silicon `gpg.bundle` from GnuPG 2.5.24 (Homebrew bottle `2.5.24_1`; `gpg --version` reports `2.5.24` and libgcrypt `1.12.4`). Co-bundled libraries are now libgcrypt 1.12.4, libgpg-error 1.62, libassuan 3.0.2, libksba 1.9.1, nPth 1.8, libusb 1.0.30, GNU Readline 8.3.6, and gettext/libintl 1.0. `scripts/prepare_gpg_bundle.sh` skips a library it already copied and makes the Mach-O writable so `install_name_tool` can run against current Homebrew bottles.
-- GnuPG `--allow-9980` (available since 2.5.23) is passed on commands that read or use existing OpenPGP data. Default key generation is unchanged: LibrePGP `--quick-gen-key … pqc` / Kyber-768 (`ky768_bp256`). This does not switch generation to RFC 9980, does not claim quantum-proof encryption, and is not a fix for GPGME CVE-2026-129975. Moaiy still does not use GPGME.
-- Marketing version stays `1.0.6`. This bundle refresh waits for the next release train.
+- GnuPG `--allow-9980` (available since 2.5.23) is passed on commands that read or use existing OpenPGP data. Default key generation stays LibrePGP `--quick-gen-key … pqc`. On this runtime that preset is a Brainpool P-384 signing primary and a `ky768_bp256` encryption subkey (ML-KEM-768 with Brainpool P-256, algorithm id 8). Moaiy still calls GnuPG through the command line and does not ship GPGME.
+- The user-facing name for that default key is now ML-KEM-768 + Brainpool. ML-DSA signing is left for a later release.
 
 ### Changed (zh-Hans)
+- 将应用营销版本号升级至 `1.0.7`，工程构建版本号递增至 `15`。
 - 用 GnuPG 2.5.24 重建 Apple Silicon 的 `gpg.bundle`（Homebrew 瓶 `2.5.24_1`；`gpg --version` 显示 `2.5.24` 与 libgcrypt `1.12.4`）。同捆库现为 libgcrypt 1.12.4、libgpg-error 1.62、libassuan 3.0.2、libksba 1.9.1、nPth 1.8、libusb 1.0.30、GNU Readline 8.3.6、gettext/libintl 1.0。`scripts/prepare_gpg_bundle.sh` 会跳过已经复制的库，并把 Mach-O 改为可写，以便对当前 Homebrew 瓶运行 `install_name_tool`。
-- 读取或使用已有 OpenPGP 数据的命令会带上 GnuPG `--allow-9980`（2.5.23 起提供）。默认密钥生成不变，仍是 LibrePGP `--quick-gen-key … pqc` / Kyber-768（`ky768_bp256`）。这不是把生成切到 RFC 9980，也不表示“抗量子免疫”，也不是 GPGME CVE-2026-129975 的修复。Moaiy 仍然不使用 GPGME。
-- 营销版本保持 `1.0.6`。这次运行时更新并入下一次发版，而不是单独抬版本号。
+- 读取或使用已有 OpenPGP 数据的命令会带上 GnuPG `--allow-9980`（2.5.23 起提供）。默认密钥生成仍是 LibrePGP `--quick-gen-key … pqc`。在这个运行时里，该预设是 Brainpool P-384 签名主钥加上 `ky768_bp256` 加密子钥（ML-KEM-768 与 Brainpool P-256，算法 id 8）。Moaiy 仍通过命令行调用 GnuPG，不捆绑 GPGME。
+- 这把默认密钥的用户可见名称改为 ML-KEM-768 + Brainpool。ML-DSA 签名留到后续版本。
 
 ## [1.0.6] - 2026-12-06
 

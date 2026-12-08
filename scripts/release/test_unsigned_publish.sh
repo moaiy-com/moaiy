@@ -254,7 +254,7 @@ render_case() {
   "sha256": $sha_map,
   "gate_mode": "$gate",
   "signing_mode": "$signing",
-  "pqc_compatibility_caveat": {"enabled": true, "algorithm": "Kyber-768 hybrid OpenPGP"},
+  "pqc_compatibility_caveat": {"enabled": true, "algorithm": "ML-KEM-768 + Brainpool hybrid OpenPGP"},
   "built_at_utc": "2026-11-26T00:00:00Z"
 }
 EOF
@@ -486,7 +486,7 @@ assert_fails_with "still draft" \
 
 echo "== version sync =="
 # Live tree: MARKETING_VERSION and the CHANGELOG heading must match this version.
-"$ROOT_DIR/scripts/release/check_version_sync.sh" --version 1.0.6 --allow-existing-tag >/dev/null
+"$ROOT_DIR/scripts/release/check_version_sync.sh" --version 1.0.7 --allow-existing-tag >/dev/null
 
 echo "== arm64-only orchestration after validation =="
 # Dry-run returns before the branch that aborted official run 45922919657.

@@ -8,8 +8,8 @@ Moaiy is an open-source macOS app for encryption and recovery workflows, designe
 
 **[Chinese Version](./README_CN.md)**
 
-Latest stable release: `v1.0.6`
-Current rollout: Streaming large-file crypto pipeline, Keychain & Touch ID passphrase integration, `moaiy` companion tool, and Kyber-768 hybrid post-quantum encryption
+Latest stable release: `v1.0.7`
+Current rollout: Streaming large-file crypto pipeline, Keychain & Touch ID passphrase integration, `moaiy` companion tool, and ML-KEM-768 + Brainpool hybrid post-quantum encryption
 
 ## App Screenshot
 
@@ -23,18 +23,18 @@ Moaiy v1.0.0 marks the first General Availability milestone, introducing a bound
 - **Overwrite-Safe Sandbox Staging (`commitStagedFile`)**: POSIX `statfs` net disk-space preflight, `open(O_WRONLY)` permission pre-check, rollback backup (`original.bak`) with zero-scrubbing, and in-place `ftruncate` + stream write + `fsync` to preserve `NSSavePanel` sandbox grants and target file inodes without data loss.
 - **System Keychain & Touch ID Integration (`KeychainService`)**: Stores and retrieves private key passphrases via macOS Data Protection Keychain and `LocalAuthentication` (`.userPresence` for Touch ID, Apple Watch, and device passcode), with single-pass primary/subkey fingerprint resolution (`resolvePrimaryFingerprint`).
 - **Memory & Scratch Lifecycle Hygiene (`SecureMemory` & `TransientFileRegistry`)**: Best-effort `memset_s` buffer zeroization on deallocation, automatic zero-scrubbing and purge of active scratch directories on app termination (`willTerminateNotification`), and 24-hour stale directory cleanup on launch.
-- **Companion CLI (`moaiy`)**: Standalone command-line tool (`MoaiyCLI` target) supporting `status` (including Kyber-768 detection), `list-keys`, `encrypt`, and `decrypt`.
-- **Post-Quantum Ready (`v0.9.0`+)**: Built-in GnuPG 2.5.21 runtime (`gpg.bundle`) supporting Kyber-768 hybrid OpenPGP keys alongside classical RSA-4096 and ECC keys.
+- **Companion CLI (`moaiy`)**: Standalone command-line tool (`MoaiyCLI` target) supporting `status` (including ML-KEM-768 + Brainpool detection), `list-keys`, `encrypt`, and `decrypt`.
+- **Post-Quantum Ready (`v0.9.0`+)**: Built-in GnuPG 2.5.21 runtime (`gpg.bundle`) supporting ML-KEM-768 + Brainpool hybrid OpenPGP keys alongside classical RSA-4096 and ECC keys.
 
 ## Features
 
-- Generate, import, export, and delete keys (ECC, RSA-4096, RSA-2048, and Kyber-768 hybrid PQC)
+- Generate, import, export, and delete keys (ECC, RSA-4096, RSA-2048, and ML-KEM-768 + Brainpool hybrid PQC)
 - Encrypt and decrypt text and large files via bounded-memory streaming I/O
 - Store and unlock key passphrases with macOS Keychain & Touch ID
 - Companion `moaiy` tool for terminal and script automation
 - Trust management, subkey lifecycle, ownertrust transfer, revocation certificates, and key signing flows
 - Backup and restore workflows with integrity verification
-- Bundled GnuPG 2.5.24 runtime (`gpg.bundle`, Apple Silicon) for zero-dependency sandboxed execution. Default post-quantum key generation remains LibrePGP Kyber-768.
+- Bundled GnuPG 2.5.24 runtime (`gpg.bundle`, Apple Silicon) for zero-dependency sandboxed execution. Default post-quantum key generation remains LibrePGP ML-KEM-768 + Brainpool.
 
 ## Requirements
 

@@ -7,7 +7,7 @@
 
 | Area | Status | Notes |
 | --- | --- | --- |
-| Core GPG command execution (`gpg.bundle` 2.5.24) | Complete | Apple Silicon bundle rebuilt 2026-12-08. `gpg --version` reports GnuPG 2.5.24 and libgcrypt 1.12.4. Default generation remains LibrePGP `pqc` / Kyber-768. `--allow-9980` is a read path only. |
+| Core GPG command execution (`gpg.bundle` 2.5.24) | Complete | Apple Silicon bundle rebuilt 2026-12-08. `gpg --version` reports GnuPG 2.5.24 and libgcrypt 1.12.4. Default generation remains LibrePGP `pqc`: Brainpool P-384 primary plus `ky768_bp256`. User-facing name is ML-KEM-768 + Brainpool. `--allow-9980` is a read path only. |
 | Full `MoaiyTests` after the 2.5.24 bundle | Complete | **492/492 tests in 41 suites passed** (`** TEST SUCCEEDED **`, exit 0) |
 | Streaming crypto pipeline (`StreamingCryptoPipeline`) | Complete | 64MB stream verified (<32MB Peak RSS delta, 8MB backpressure cap) |
 | Overwrite-safe staging (`commitStagedFile`) | Complete | `statfs` net-space preflight, `O_WRONLY` pre-check & zero-scrubbed rollback backup |
@@ -36,6 +36,7 @@
 ## 2.4 Bundled GnuPG 2.5.24 hygiene (2026-12-08)
 - Rebuilt `Moaiy/Resources/gpg.bundle` on arm64 from Homebrew GnuPG `2.5.24_1`. `scripts/prepare_gpg_bundle.sh` ran `scripts/verify_gpg_bundle.sh`: 81 passed, 0 failed. Bundled `gpg --version` prints `gpg (GnuPG) 2.5.24` and `libgcrypt 1.12.4`.
 - `xcodebuild test -project Moaiy/Moaiy.xcodeproj -scheme MoaiyTests -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO -derivedDataPath /tmp/moaiy-gpg-2524-dd` finished with `** TEST SUCCEEDED **` and exit 0: 492 tests in 41 suites.
+- The 1.0.7 naming pass re-ran the same scheme (`-derivedDataPath /tmp/moaiy-107-dd`) on 2026-12-09: `** TEST SUCCEEDED **`, exit 0, 492 tests in 41 suites.
 - PQC/Kyber suites in that run passed, including `Bundled GPG Tests`, `GPGService Tests`, `File Encryption Flow Tests`, `Text Encryption Flow Tests`, `Key Import/Export Tests`, `Key Generation Tests`, and `Security Hardening Flow Tests`.
 - `Smart card decrypt policy` passed. No physical card was inserted for this run; the suite covers PIN/argument policy, not a live token.
 

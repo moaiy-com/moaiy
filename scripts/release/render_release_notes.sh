@@ -82,7 +82,7 @@ gate_mode="$(jq -r '.gate_mode' "$MANIFEST_PATH")"
 signing_mode="$(jq -r '.signing_mode' "$MANIFEST_PATH")"
 built_at_utc="$(jq -r '.built_at_utc' "$MANIFEST_PATH")"
 pqc_compatibility_caveat_enabled="$(jq -r '.pqc_compatibility_caveat.enabled // false' "$MANIFEST_PATH")"
-pqc_compatibility_algorithm="$(jq -r '.pqc_compatibility_caveat.algorithm // "Kyber-768"' "$MANIFEST_PATH")"
+pqc_compatibility_algorithm="$(jq -r '.pqc_compatibility_caveat.algorithm // "ML-KEM-768 + Brainpool"' "$MANIFEST_PATH")"
 
 asset_rows="$(jq -r '.artifacts[] | "| `\(.name)` | `\(.arch)` | `\(.sha256)` | \(.size_bytes) |"' "$MANIFEST_PATH")"
 

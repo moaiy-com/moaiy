@@ -542,7 +542,7 @@ struct GPGServiceTests {
             try GPGService.validatePostQuantumHybridGenerationSupport(capabilities: .unsupported)
             Issue.record("Expected unsupported key type when Kyber is unavailable")
         } catch GPGError.unsupportedKeyType(let value) {
-            #expect(value == "Kyber-768")
+            #expect(value == "ML-KEM-768 + Brainpool")
         } catch {
             Issue.record("Expected unsupported key type, got \(error)")
         }
