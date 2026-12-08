@@ -170,7 +170,8 @@ struct BundledGPGTests {
         let output = String(data: data, encoding: .utf8) ?? ""
         
         #expect(output.contains("GnuPG"), "Output should contain 'GnuPG'")
-        #expect(output.contains("2."), "Output should indicate version 2.x")
+        #expect(output.contains("(GnuPG) 2.5.24"), "Bundled runtime should be GnuPG 2.5.24")
+        #expect(output.contains("libgcrypt 1.12.4"), "Bundled libgcrypt should be 1.12.4")
     }
 
     @Test("Bundled GPG reports Kyber support")

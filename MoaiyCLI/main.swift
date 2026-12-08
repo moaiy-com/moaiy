@@ -209,9 +209,10 @@ func listKeys(gpgHomeURL: URL, secretOnly: Bool, jsonOutput: Bool) {
         exit(1)
     }
 
+    // Read-path only. Key generation is not a CLI command and stays LibrePGP `pqc` in the app.
     let args = secretOnly
-        ? ["--list-secret-keys", "--with-colons", "--fixed-list-mode"]
-        : ["--list-keys", "--with-colons", "--fixed-list-mode"]
+        ? ["--allow-9980", "--list-secret-keys", "--with-colons", "--fixed-list-mode"]
+        : ["--allow-9980", "--list-keys", "--with-colons", "--fixed-list-mode"]
 
     let result = runProcessSafe(
         executable: gpgPath,
@@ -289,6 +290,7 @@ func encryptFile(gpgHomeURL: URL, inputPath: String, recipient: String?, outputP
     let finalOutput = outputPath ?? defaultOutput
 
     var args = [
+        "--allow-9980",
         "--encrypt",
         "--batch",
         "--yes",
@@ -337,6 +339,7 @@ func decryptFile(gpgHomeURL: URL, inputPath: String, outputPath: String?) {
     let finalOutput = outputPath ?? defaultOutput
 
     let args = [
+        "--allow-9980",
         "--decrypt",
         "--batch",
         "--yes",
