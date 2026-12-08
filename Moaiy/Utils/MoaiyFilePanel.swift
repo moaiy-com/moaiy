@@ -28,45 +28,64 @@ enum MoaiyFilePanel {
         var canCreateDirectories = false
     }
 
+    /// AppKit panels are windows. Create and configure them on the main thread.
     static func makeOpenPanel(_ options: OpenOptions, directory: URL? = nil) -> NSOpenPanel {
-        let panel = NSOpenPanel()
-        apply(options, to: panel, directory: directory)
-        return panel
+        onMainThread {
+            let panel = NSOpenPanel()
+            apply(options, to: panel, directory: directory)
+            return panel
+        }
     }
 
     static func apply(_ options: OpenOptions, to panel: NSOpenPanel, directory: URL? = nil) {
-        panel.allowsMultipleSelection = options.allowsMultipleSelection
-        panel.canChooseFiles = options.canChooseFiles
-        panel.canChooseDirectories = options.canChooseDirectories
-        panel.resolvesAliases = true
-        panel.title = options.title ?? ""
-        panel.message = options.message ?? ""
-        panel.prompt = options.prompt ?? ""
-        panel.directoryURL = directory
-        if !options.allowedExtensions.isEmpty {
-            panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        onMainThread {
+            panel.allowsMultipleSelection = options.allowsMultipleSelection
+            panel.canChooseFiles = options.canChooseFiles
+            panel.canChooseDirectories = options.canChooseDirectories
+            panel.resolvesAliases = true
+            panel.title = options.title ?? ""
+            panel.message = options.message ?? ""
+            panel.prompt = options.prompt ?? ""
+            panel.directoryURL = directory
+            if !options.allowedExtensions.isEmpty {
+                panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+            }
         }
     }
 
     static func makeSavePanel(_ options: SaveOptions, directory: URL? = nil) -> NSSavePanel {
-        let panel = NSSavePanel()
-        apply(options, to: panel, directory: directory)
-        return panel
+        onMainThread {
+            let panel = NSSavePanel()
+            apply(options, to: panel, directory: directory)
+            return panel
+        }
     }
 
     static func apply(_ options: SaveOptions, to panel: NSSavePanel, directory: URL? = nil) {
-        panel.nameFieldStringValue = options.defaultFileName
-        panel.canCreateDirectories = options.canCreateDirectories
-        panel.title = options.title ?? ""
-        panel.message = options.message ?? ""
-        panel.directoryURL = directory
-        if !options.allowedExtensions.isEmpty {
-            panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+        onMainThread {
+            panel.nameFieldStringValue = options.defaultFileName
+            panel.canCreateDirectories = options.canCreateDirectories
+            panel.title = options.title ?? ""
+            panel.message = options.message ?? ""
+            panel.directoryURL = directory
+            if !options.allowedExtensions.isEmpty {
+                panel.allowedContentTypes = contentTypes(for: options.allowedExtensions)
+            }
         }
     }
 
     private static func contentTypes(for extensions: [String]) -> [UTType] {
         extensions.map { UTType(filenameExtension: $0) ?? .data }
+    }
+
+    /// `NSOpenPanel` / `NSSavePanel` are windows. Hop when the caller is not
+    /// already on the main thread, and stay inline when it is, so a main-thread
+    /// caller cannot deadlock on `DispatchQueue.main.sync`.
+    private static func onMainThread<T>(_ body: () -> T) -> T {
+        if Thread.isMainThread {
+            return body()
+        }
+        return DispatchQueue.main.sync(execute: body)
     }
 }
 #endif

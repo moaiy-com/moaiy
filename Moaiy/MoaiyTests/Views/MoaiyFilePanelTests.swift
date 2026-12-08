@@ -10,9 +10,12 @@ import Testing
 
 #if os(macOS)
 import AppKit
+
+@MainActor
 @Suite("File Panel Factory Tests")
 struct MoaiyFilePanelTests {
 
+    @MainActor
     @Test("File selection allows many files and refuses directories")
     func selectFiles() {
         let panel = MoaiyFilePanel.makeOpenPanel(
@@ -31,6 +34,7 @@ struct MoaiyFilePanelTests {
         #expect(panel.message == "Choose files")
     }
 
+    @MainActor
     @Test("A folder picker chooses directories only")
     func selectFolder() {
         let panel = MoaiyFilePanel.makeOpenPanel(
@@ -48,6 +52,7 @@ struct MoaiyFilePanelTests {
         #expect(panel.prompt == "Select")
     }
 
+    @MainActor
     @Test("Save panels keep the suggested name and extension")
     func saveFile() {
         let panel = MoaiyFilePanel.makeSavePanel(
