@@ -34,7 +34,7 @@ Moaiy v1.0.0 marks the first General Availability milestone, introducing a bound
 - Companion `moaiy` tool for terminal and script automation
 - Trust management, subkey lifecycle, ownertrust transfer, revocation certificates, and key signing flows
 - Backup and restore workflows with integrity verification
-- Bundled GnuPG 2.5.21 runtime (`gpg.bundle`) for zero-dependency sandboxed execution
+- Bundled GnuPG 2.5.24 runtime (`gpg.bundle`, Apple Silicon) for zero-dependency sandboxed execution. Default post-quantum key generation remains LibrePGP Kyber-768.
 
 ## Requirements
 

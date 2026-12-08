@@ -11,8 +11,9 @@ This file is a pre-submission template for App Store Connect encryption complian
 
 ## Encryption Details
 
-- Implementation: bundled `gpg` binaries inside `gpg.bundle` (`GnuPG 2.5.21`).
-- Typical algorithms used by OpenPGP/GnuPG include RSA, ECC (EdDSA/ECDH), Kyber-768 hybrid OpenPGP, symmetric encryption (AES-256), and hashing (SHA-256/SHA-512).
+- Implementation: bundled `gpg` binaries inside `gpg.bundle` (`GnuPG 2.5.24`, libgcrypt 1.12.4, `arm64`). Moaiy calls those binaries with `Foundation.Process`. It does not link GPGME.
+- Typical algorithms used by OpenPGP/GnuPG include RSA, ECC (EdDSA/ECDH), LibrePGP Kyber-768 hybrid OpenPGP (`pqc` / `ky768_bp256`), symmetric encryption (AES-256), and hashing (SHA-256/SHA-512).
+- Default PQC generation stays LibrePGP Kyber-768. `--allow-9980` is a read path for RFC 9980 structures and is not the default key format.
 - Usage scope: local file/text encryption, decryption, key generation, key import/export, key signing and trust operations.
 - User data flow: cryptographic operations are local-first; optional network is used for keyserver lookup/upload.
 

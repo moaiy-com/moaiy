@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+- Rebuilt the bundled Apple Silicon `gpg.bundle` from GnuPG 2.5.24 (Homebrew bottle `2.5.24_1`; `gpg --version` reports `2.5.24` and libgcrypt `1.12.4`). Co-bundled libraries are now libgcrypt 1.12.4, libgpg-error 1.62, libassuan 3.0.2, libksba 1.9.1, nPth 1.8, libusb 1.0.30, GNU Readline 8.3.6, and gettext/libintl 1.0. `scripts/prepare_gpg_bundle.sh` skips a library it already copied and makes the Mach-O writable so `install_name_tool` can run against current Homebrew bottles.
+- GnuPG `--allow-9980` (available since 2.5.23) is passed on commands that read or use existing OpenPGP data. Default key generation is unchanged: LibrePGP `--quick-gen-key … pqc` / Kyber-768 (`ky768_bp256`). This does not switch generation to RFC 9980, does not claim quantum-proof encryption, and is not a fix for GPGME CVE-2026-129975. Moaiy still does not use GPGME.
+- Marketing version stays `1.0.6`. This bundle refresh waits for the next release train.
+
+### Changed (zh-Hans)
+- 用 GnuPG 2.5.24 重建 Apple Silicon 的 `gpg.bundle`（Homebrew 瓶 `2.5.24_1`；`gpg --version` 显示 `2.5.24` 与 libgcrypt `1.12.4`）。同捆库现为 libgcrypt 1.12.4、libgpg-error 1.62、libassuan 3.0.2、libksba 1.9.1、nPth 1.8、libusb 1.0.30、GNU Readline 8.3.6、gettext/libintl 1.0。`scripts/prepare_gpg_bundle.sh` 会跳过已经复制的库，并把 Mach-O 改为可写，以便对当前 Homebrew 瓶运行 `install_name_tool`。
+- 读取或使用已有 OpenPGP 数据的命令会带上 GnuPG `--allow-9980`（2.5.23 起提供）。默认密钥生成不变，仍是 LibrePGP `--quick-gen-key … pqc` / Kyber-768（`ky768_bp256`）。这不是把生成切到 RFC 9980，也不表示“抗量子免疫”，也不是 GPGME CVE-2026-129975 的修复。Moaiy 仍然不使用 GPGME。
+- 营销版本保持 `1.0.6`。这次运行时更新并入下一次发版，而不是单独抬版本号。
+
 ## [1.0.6] - 2026-12-06
 
 ### Changed
