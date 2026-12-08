@@ -12,7 +12,8 @@ struct KeyManagementView: View {
     @State private var showingCreateKey = false
     @State private var showingImportKey = false
     @State private var keyToDelete: GPGKey?
-    @State private var promptAlert: PromptAlertContent?
+    @State private var deleteAlert: PromptAlertContent?
+    @State private var errorAlert: PromptAlertContent?
 
     init(viewModel: KeyManagementViewModel? = nil) {
         _viewModel = State(initialValue: viewModel ?? AppState.shared.keyManagement)
@@ -83,7 +84,8 @@ struct KeyManagementView: View {
                 .environment(viewModel)
                 .environment(\.locale, AppLocalization.locale)
         }
-        .moaiyPromptAlertHost(alert: $promptAlert)
+        .moaiyPromptAlertHost(alert: $deleteAlert)
+        .moaiyPromptAlertHost(alert: $errorAlert)
         .onAppear {
             syncPromptIfNeeded()
         }
@@ -99,12 +101,26 @@ struct KeyManagementView: View {
     }
 
     private func syncPromptIfNeeded() {
-        if let key = keyToDelete {
-            promptAlert = makeDeleteConfirmationPrompt(for: key)
-            return
-        }
+        let presented = KeyManagementPromptPlanner.presentedPrompt(
+            hasPendingDelete: keyToDelete != nil,
+            hasErrorMessage: viewModel.errorMessage != nil
+        )
 
-        updateErrorPromptIfNeeded()
+        switch presented {
+        case .deleteConfirmation:
+            if let key = keyToDelete, deleteAlert == nil {
+                deleteAlert = makeDeleteConfirmationPrompt(for: key)
+            }
+            // Hide the error alert without clearing viewModel.errorMessage.
+            // Its buttons, not onDismiss, clear the error.
+            errorAlert = nil
+        case .retryableError:
+            deleteAlert = nil
+            updateErrorPromptIfNeeded()
+        case .none:
+            deleteAlert = nil
+            errorAlert = nil
+        }
     }
 
     private func makeDeleteConfirmationPrompt(for key: GPGKey) -> PromptAlertContent {
@@ -137,11 +153,11 @@ struct KeyManagementView: View {
 
     private func updateErrorPromptIfNeeded() {
         guard let message = viewModel.errorMessage else {
-            promptAlert = nil
+            errorAlert = nil
             return
         }
 
-        promptAlert = PromptAlertContent.retryableFailure(
+        errorAlert = PromptAlertContent.retryableFailure(
             title: LocalizedStringKey(UserFacingErrorMapper.alertTitleKey(for: viewModel.errorContext)),
             message: message,
             onRetry: {
@@ -149,9 +165,6 @@ struct KeyManagementView: View {
                 Task { await viewModel.refresh() }
             },
             onCancel: {
-                viewModel.clearError()
-            },
-            onDismiss: {
                 viewModel.clearError()
             }
         )
@@ -235,91 +248,6 @@ struct KeyListView: View {
         .refreshable {
             await viewModel.refresh()
         }
-    }
-}
-
-// MARK: - Filter Sheet
-
-struct FilterSheet: View {
-    @Bindable var viewModel: KeyManagementViewModel
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        VStack(spacing: 24) {
-            // Header
-            HStack {
-                Text("filter_title")
-                    .font(.title2)
-                    .fontWeight(.semibold)
-
-                Spacer()
-
-                Button(action: { dismiss() }) {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.title2)
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
-
-                if viewModel.hasActiveFilters {
-                    Button("action_reset") {
-                        viewModel.resetFilters()
-                    }
-                    .buttonStyle(.bordered)
-                }
-            }
-
-            // Filter options
-            Form {
-                Section("filter_key_type") {
-                    Picker("", selection: $viewModel.filterKeyType) {
-                        ForEach(KeyTypeFilter.allCases) { filter in
-                            Text(filter.displayName).tag(filter)
-                        }
-                    }
-                    .pickerStyle(.radioGroup)
-                }
-
-                Section("filter_trust_level") {
-                    Picker("", selection: $viewModel.filterTrustLevel) {
-                        Text("filter_all_trust_levels").tag(nil as TrustLevel?)
-                        ForEach(TrustLevel.allCases, id: \.self) { level in
-                            Text(level.localizedName).tag(level as TrustLevel?)
-                        }
-                    }
-                }
-
-                Section("filter_algorithm") {
-                    Picker("", selection: $viewModel.filterAlgorithm) {
-                        Text("filter_all_algorithms").tag(nil as String?)
-                        ForEach(viewModel.availableAlgorithms, id: \.self) { algorithm in
-                            Text(algorithm).tag(algorithm as String?)
-                        }
-                    }
-                }
-
-                Section("filter_other_options") {
-                    Toggle("filter_show_expired_keys", isOn: $viewModel.showExpiredKeys)
-                }
-            }
-            .formStyle(.grouped)
-
-            HStack(spacing: 12) {
-                Button("action_cancel") {
-                    dismiss()
-                }
-                .buttonStyle(.bordered)
-
-                Spacer()
-
-                Button("action_apply") {
-                    dismiss()
-                }
-                .buttonStyle(.borderedProminent)
-            }
-        }
-        .padding(32)
-        .moaiyModalAdaptiveSize(minWidth: 400, idealWidth: 480, maxWidth: 620)
     }
 }
 

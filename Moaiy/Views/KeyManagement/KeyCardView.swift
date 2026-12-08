@@ -397,9 +397,7 @@ struct KeyCardView: View {
 
     private func presentUntrustedRecipientConfirmation(for detectedFiles: [DetectedFile]) {
         pendingDetectedFiles = detectedFiles
-        promptAlert = PromptAlertContent.destructiveConfirmation(
-            title: "encrypt_untrusted_recipient_title",
-            message: AppLocalization.string("encrypt_untrusted_recipient_message"),
+        promptAlert = PromptAlertContent.untrustedRecipientEncryptionConfirmation(
             onConfirm: {
                 let files = pendingDetectedFiles
                 pendingDetectedFiles = []
@@ -526,20 +524,21 @@ struct KeyCardView: View {
     }
 
     private func presentFileOperationSavePanel(defaultFileName: String, preferredDirectory: URL) -> URL? {
-        let panel = NSSavePanel()
-        panel.nameFieldStringValue = defaultFileName
-        panel.directoryURL = preferredDirectory
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(defaultFileName: defaultFileName),
+            directory: preferredDirectory
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func selectFilesAndProcess() {
-        let panel = NSOpenPanel()
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = true
-        panel.resolvesAliases = true
-        panel.message = AppLocalization.string("action_select_files")
-        panel.prompt = AppLocalization.string("action_select_files")
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                allowsMultipleSelection: true,
+                message: AppLocalization.string("action_select_files"),
+                prompt: AppLocalization.string("action_select_files")
+            )
+        )
 
         guard panel.runModal() == .OK else { return }
         handleDroppedFiles(urls: panel.urls)

@@ -15,7 +15,6 @@ struct PasswordInputSheet: View {
     
     @State private var password = ""
     @State private var showError = false
-    @FocusState private var isPasswordFocused: Bool
     
     var body: some View {
         CredentialInputSheet(
@@ -37,9 +36,6 @@ struct PasswordInputSheet: View {
             helper: allowsEmptyPassword ? AnyView(optionalHintView) : nil,
             error: showError ? AnyView(errorBanner) : nil
         )
-        .onAppear {
-            isPasswordFocused = true
-        }
     }
 
     private var optionalHintView: some View {
@@ -70,18 +66,13 @@ struct PasswordInputSheet: View {
     }
     
     private var passwordField: some View {
-        VStack(alignment: .leading, spacing: MoaiyUI.Spacing.sm) {
-            Text("password_field_label")
-                .font(MoaiyUI.Typography.fieldLabel)
-                .foregroundStyle(Color.moaiyTextSecondary)
-            
-            SecureField("password_field_placeholder", text: $password)
-                .textFieldStyle(.roundedBorder)
-                .focused($isPasswordFocused)
-                .onSubmit {
-                    submitPassword()
-                }
-        }
+        SecureInputField(
+            title: "password_field_label",
+            placeholder: "password_field_placeholder",
+            text: $password,
+            autofocus: true,
+            onSubmit: submitPassword
+        )
     }
     
     private var errorBanner: some View {
@@ -118,7 +109,6 @@ struct YubiKeyPINSheet: View {
 
     @State private var pin = ""
     @State private var showError = false
-    @FocusState private var isPINFocused: Bool
 
     var body: some View {
         CredentialInputSheet(
@@ -139,9 +129,6 @@ struct YubiKeyPINSheet: View {
             context: AnyView(fileInfoView),
             error: showError ? AnyView(errorBanner) : nil
         )
-        .onAppear {
-            isPINFocused = true
-        }
     }
 
     private var fileInfoView: some View {
@@ -165,18 +152,13 @@ struct YubiKeyPINSheet: View {
     }
 
     private var pinInputField: some View {
-        VStack(alignment: .leading, spacing: MoaiyUI.Spacing.sm) {
-            Text("yubikey_pin_field_label")
-                .font(MoaiyUI.Typography.fieldLabel)
-                .foregroundStyle(Color.moaiyTextSecondary)
-
-            SecureField("yubikey_pin_placeholder", text: $pin)
-                .textFieldStyle(.roundedBorder)
-                .focused($isPINFocused)
-                .onSubmit {
-                    submitPIN()
-                }
-        }
+        SecureInputField(
+            title: "yubikey_pin_field_label",
+            placeholder: "yubikey_pin_placeholder",
+            text: $pin,
+            autofocus: true,
+            onSubmit: submitPIN
+        )
     }
 
     private var errorBanner: some View {

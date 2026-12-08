@@ -49,7 +49,7 @@ struct CreateKeyView: View {
                     .padding(.bottom, 16)
             }
         }
-        .moaiyModalAdaptiveSize(minWidth: 500, idealWidth: 580, maxWidth: 720, minHeight: 520, idealHeight: 640)
+        .moaiySheetSize(.standard)
         .moaiyPromptAlertHost(alert: $promptAlert)
         .onAppear {
             syncSelectedKeyTypeFromDefaults()
@@ -144,8 +144,7 @@ struct CreateKeyView: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.blue.opacity(0.08))
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .moaiyBannerStyle(tint: Color.moaiyInfo)
 
             if let error = errorMessage {
                 HStack(spacing: 12) {
@@ -157,8 +156,7 @@ struct CreateKeyView: View {
                 }
                 .padding(12)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Color.red.opacity(0.1))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .moaiyBannerStyle(tint: Color.moaiyError)
             }
         }
     }
@@ -243,10 +241,7 @@ struct CreateKeyView: View {
 
         errorMessage = nil
         if password.isEmpty {
-            promptAlert = PromptAlertContent.destructiveConfirmation(
-                title: "create_key_empty_passphrase_title",
-                message: AppLocalization.string("create_key_empty_passphrase_message"),
-                confirmTitle: "create_key_empty_passphrase_confirm",
+            promptAlert = PromptAlertContent.emptyPassphraseCreateConfirmation(
                 onConfirm: { createKey() }
             )
             return
@@ -326,40 +321,26 @@ struct SuccessView: View {
     let onDone: () -> Void
 
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(.green)
-
-            Text("wizard_key_created")
-                .font(.title2)
-                .fontWeight(.semibold)
-
-            Text("wizard_key_created_description")
-                .font(.body)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-
+        MoaiyOperationSuccess(
+            title: "wizard_key_created",
+            message: "wizard_key_created_description",
+            action: onDone
+        ) {
             VStack(spacing: 8) {
                 Text("wizard_fingerprint")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.moaiyTextSecondary)
 
                 Text(fingerprint.formattedFingerprint())
                     .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(Color.moaiyTextPrimary)
                     .padding(12)
-                    .background(Color(nsColor: .controlBackgroundColor))
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .frame(maxWidth: .infinity)
+                    .moaiyBannerStyle(tint: Color.moaiySuccess)
+                    .textSelection(.enabled)
             }
-
-            Button("action_done") {
-                onDone()
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
         }
     }
-
 }
 
 #Preview {

@@ -19,7 +19,7 @@ Kyber capability, detected at runtime in `GPGService`.
 | File Streaming & Staging | `KeyManagement/KeyActionMenu.swift` | `EncryptionViewModel.swift` | `StreamingCryptoPipeline.swift`, `GPGService.swift`, `Utils/Constants.swift` | `StreamingCryptoPipelineTests`, `FileEncryptionFlowTests`, `SecurityHardeningFlowTests` |
 | Text Encrypt / Sign / Verify | `Encryption/` | `EncryptionViewModel.swift` | `GPGService.swift` | `TextEncryptionFlowTests`, `GPGServiceTests` |
 | Passphrase Keychain & Memory | `Settings/SettingsView.swift`, `PassphraseSheet` | `AppState.swift` | `KeychainService.swift`, `SecureMemory.swift`, `TransientFileRegistry.swift` | `KeychainServiceTests`, `SecureMemoryAndResilienceTests` |
-| Backup & Restore | `Backup/BackupManagerView.swift` | `KeyManagementViewModel.swift` | `GPGService.swift`, `Utils/Constants.swift` | `BackupIntegrityVerifierTests`, `BackupExportSummaryTests` |
+| Backup integrity (no UI) | — | — | `Services/BackupArchiveService.swift`, `Services/BackupIntegrity.swift` | `BackupIntegrityVerifierTests`, `BackupExportSummaryTests` |
 | Pro Gating & Contracts | `Settings/SettingsView.swift`, `KeyActionMenu.swift` | `AppState.swift` (`ProRuntime`) | `Utils/Constants.swift` (`Constants.Pro`) | `ProContractsTests`, `KeyActionMenuAvailabilityTests` |
 | Companion CLI (`moaiy`) | — | — | `MoaiyCLI/main.swift` | `scripts/loop-runner.sh` (`[3/5]`) |
 

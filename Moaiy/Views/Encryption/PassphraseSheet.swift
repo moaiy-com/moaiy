@@ -101,7 +101,7 @@ struct CredentialInputSheet<SubtitleContent: View, InputContent: View>: View {
         }
         .padding(MoaiyUI.Spacing.xxxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 360, idealWidth: 420, maxWidth: 520)
+        .moaiySheetSize(.credential)
     }
 }
 
@@ -113,7 +113,6 @@ struct PassphraseSheet: View {
 
     @State private var passphrase = ""
     @State private var showError = false
-    @FocusState private var isFieldFocused: Bool
 
     var body: some View {
         CredentialInputSheet(
@@ -131,9 +130,6 @@ struct PassphraseSheet: View {
             helper: allowsEmptyPassphrase ? AnyView(optionalHintView) : nil,
             error: showError ? AnyView(errorBanner) : nil
         )
-        .onAppear {
-            isFieldFocused = true
-        }
     }
 
     private var subtitleView: some View {
@@ -157,14 +153,11 @@ struct PassphraseSheet: View {
 
     private var passphraseField: some View {
         SecureInputField(
-            title: "",
             placeholder: "passphrase_placeholder",
-            text: $passphrase
+            text: $passphrase,
+            autofocus: true,
+            onSubmit: submitPassphrase
         )
-        .focused($isFieldFocused)
-        .onSubmit {
-            submitPassphrase()
-        }
     }
 
     private var optionalHintView: some View {

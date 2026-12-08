@@ -1,13 +1,13 @@
 //
-//  OperationResultOverlay.swift
+//  OperationResultSheet.swift
 //  Moaiy
 //
-//  Overlay component for displaying operation results (encrypt/decrypt/etc)
+//  Sheet for per-file operation results (encrypt, decrypt, and similar).
 //
 
 import SwiftUI
 
-struct OperationResultOverlay: View {
+struct OperationResultSheet: View {
     let results: [OperationResult]
     let preferredOperation: OperationType?
     let onDismiss: () -> Void
@@ -27,8 +27,7 @@ struct OperationResultOverlay: View {
         }
         .padding(MoaiyUI.Spacing.lg)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 380, idealWidth: 460, maxWidth: 620, maxHeight: 640)
-        .moaiyCardStyle(cornerRadius: MoaiyUI.Radius.lg)
+        .moaiySheetSize(.standard, maxHeight: 640)
         .onAppear {
             withAnimation(.spring(response: 0.3)) {
                 isAnimating = true
@@ -153,7 +152,7 @@ struct ResultRowView: View {
 }
 
 #Preview("All Success") {
-    OperationResultOverlay(
+    OperationResultSheet(
         results: [
             OperationResult.successEncrypt(
                 fileURL: URL(fileURLWithPath: "/Users/test/document.pdf"),
@@ -171,7 +170,7 @@ struct ResultRowView: View {
 }
 
 #Preview("Mixed Results") {
-    OperationResultOverlay(
+    OperationResultSheet(
         results: [
             OperationResult.successEncrypt(
                 fileURL: URL(fileURLWithPath: "/Users/test/document.pdf"),

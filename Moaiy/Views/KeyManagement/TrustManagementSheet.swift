@@ -14,8 +14,9 @@ struct TrustManagementSheet: View {
     
     @State private var selectedTrustLevel: TrustLevel
     @State private var isUpdating = false
-    @State private var promptAlert: PromptAlertContent?
     @State private var trustDetails: KeyTrustDetails?
+    @State private var trustNotice: String?
+    @State private var trustNoticeIsError = false
     
     init(key: GPGKey) {
         self.key = key
@@ -64,6 +65,13 @@ struct TrustManagementSheet: View {
                         }
                     }
 
+                    if let trustNotice {
+                        MoaiyInlineNotice(
+                            tone: trustNoticeIsError ? .error : .success,
+                            message: trustNotice
+                        )
+                    }
+
                     if selectedTrustLevel == .ultimate && key.trustLevel != .ultimate {
                         HStack(spacing: 12) {
                             Image(systemName: "exclamationmark.triangle.fill")
@@ -106,19 +114,18 @@ struct TrustManagementSheet: View {
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 500, idealWidth: 600, maxWidth: 720, minHeight: 560, idealHeight: 680, maxHeight: 860)
+        .moaiySheetSize(.standard, maxHeight: 720)
         .task {
             await loadTrustDetails()
         }
-        .moaiyPromptAlertHost(alert: $promptAlert)
     }
     
     private func loadTrustDetails() async {
         do {
             trustDetails = try await viewModel.getTrustDetails(for: key)
         } catch {
-            // Silently fail, trust details are optional
-            print("Failed to load trust details: \(error)")
+            trustNoticeIsError = true
+            trustNotice = UserFacingErrorMapper.message(for: error, context: .trust)
         }
     }
     
@@ -130,10 +137,8 @@ struct TrustManagementSheet: View {
                 try await viewModel.setTrust(for: key, trustLevel: selectedTrustLevel)
                 dismiss()
             } catch {
-                promptAlert = PromptAlertContent.failure(
-                    context: .trust,
-                    error: error
-                )
+                trustNoticeIsError = true
+                trustNotice = UserFacingErrorMapper.message(for: error, context: .trust)
             }
             isUpdating = false
         }
@@ -487,6 +492,9 @@ struct SubkeyManagementSheet: View {
     @State private var updatePassphrase = ""
     @State private var revokeReason: RevocationReason = .noLongerUsed
     @State private var revokeDescription = ""
+    @State private var showingAddSubkey = false
+    @State private var inlineNotice: String?
+    @State private var inlineNoticeIsError = false
 
     @State private var promptAlert: PromptAlertContent?
 
@@ -625,164 +633,257 @@ struct SubkeyManagementSheet: View {
                     .moaiyCardStyle()
 
                     if let errorMessage = viewModel.errorMessage, !errorMessage.isEmpty {
-                        Text(errorMessage)
-                            .font(.subheadline)
-                            .foregroundStyle(Color.moaiyError)
-                            .padding(MoaiyUI.Spacing.md)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .moaiyBannerStyle(tint: Color.moaiyError)
+                        MoaiyInlineNotice(tone: .error, message: errorMessage)
                     }
 
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("subkey_add_title")
-                            .font(.headline)
-
-                        Picker("subkey_usage_title", selection: $selectedUsage) {
-                            ForEach(SubkeyUsage.allCases) { usage in
-                                Text(usage.localizedName)
-                                    .tag(usage)
-                            }
-                        }
-                        .pickerStyle(.menu)
-
-                        Picker("subkey_expiration_title", selection: $newSubkeyExpirationPreset) {
-                            ForEach(SubkeyExpirationPreset.allCases) { preset in
-                                Text(LocalizedStringKey(preset.titleKey))
-                                    .tag(preset)
-                            }
-                        }
-                        .pickerStyle(.menu)
-
-                        if newSubkeyExpirationPreset == .custom {
-                            DatePicker(
-                                "subkey_expiration_custom_date",
-                                selection: $newSubkeyCustomDate,
-                                in: Date()...,
-                                displayedComponents: .date
-                            )
-                            .datePickerStyle(.compact)
-                        }
-
-                        SecureField("subkey_passphrase_placeholder", text: $addSubkeyPassphrase)
-                            .textFieldStyle(.roundedBorder)
-
-                        Button(action: addSubkey) {
-                            if viewModel.isApplyingChanges {
-                                ProgressView()
-                                    .scaleEffect(0.8)
-                            } else {
-                                Text("subkey_action_add")
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Color.moaiyAccentV2)
-                        .disabled(viewModel.isApplyingChanges)
-                    }
-                    .padding(MoaiyUI.Spacing.md)
-                    .moaiyCardStyle()
-
-                    if let selectedSubkey {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("subkey_update_expiration_title")
-                                .font(.headline)
-
-                            Text(String(
-                                format: AppLocalization.string("subkey_selected_fingerprint_format"),
-                                selectedSubkey.fingerprint
-                            ))
-                            .font(.caption)
-                            .foregroundStyle(Color.moaiyTextSecondary)
-                            .textSelection(.enabled)
-
-                            Picker("subkey_expiration_title", selection: $updateExpirationPreset) {
-                                ForEach(SubkeyExpirationPreset.allCases) { preset in
-                                    Text(LocalizedStringKey(preset.titleKey))
-                                        .tag(preset)
-                                }
-                            }
-                            .pickerStyle(.menu)
-
-                            if updateExpirationPreset == .custom {
-                                DatePicker(
-                                    "subkey_expiration_custom_date",
-                                    selection: $updateCustomDate,
-                                    in: Date()...,
-                                    displayedComponents: .date
-                                )
-                                .datePickerStyle(.compact)
-                            }
-
-                            SecureField("subkey_passphrase_placeholder", text: $updatePassphrase)
-                                .textFieldStyle(.roundedBorder)
-
-                            Picker("revocation_reason_title", selection: $revokeReason) {
-                                ForEach(RevocationReason.allCases) { reason in
-                                    Text(reason.localizedName)
-                                        .tag(reason)
-                                }
-                            }
-                            .pickerStyle(.menu)
-
-                            TextField("revocation_description_placeholder", text: $revokeDescription)
-                                .textFieldStyle(.roundedBorder)
-
-                            HStack(spacing: 12) {
-                                Button("action_cancel") {
-                                    selectedSubkeyFingerprint = nil
-                                    updatePassphrase = ""
-                                    revokeDescription = ""
-                                }
-                                .buttonStyle(.bordered)
-
-                                Button(action: {
-                                    updateSubkeyExpiration(for: selectedSubkey)
-                                }) {
-                                    if viewModel.isApplyingChanges {
-                                        ProgressView()
-                                            .scaleEffect(0.8)
-                                    } else {
-                                        Text("subkey_action_update_expiration")
-                                    }
-                                }
-                                .buttonStyle(.borderedProminent)
-                                .tint(Color.moaiyAccentV2)
-                                .disabled(viewModel.isApplyingChanges)
-                            }
-
-                            HStack(spacing: 12) {
-                                Button("subkey_action_disable") {
-                                    disableSubkey(selectedSubkey)
-                                }
-                                .buttonStyle(.bordered)
-                                .disabled(viewModel.isApplyingChanges || selectedSubkey.isHighRisk)
-
-                                Button("subkey_action_enable") {
-                                    enableSubkey(selectedSubkey)
-                                }
-                                .buttonStyle(.bordered)
-                                .disabled(viewModel.isApplyingChanges || !selectedSubkey.canEnableLifecycleOperation)
-
-                                Button("subkey_action_revoke", role: .destructive) {
-                                    revokeSubkey(selectedSubkey)
-                                }
-                                .buttonStyle(.bordered)
-                                .disabled(viewModel.isApplyingChanges || selectedSubkey.status == .revoked)
-                            }
-                        }
-                        .padding(MoaiyUI.Spacing.md)
-                        .moaiyCardStyle()
+                    if let inlineNotice {
+                        MoaiyInlineNotice(
+                            tone: inlineNoticeIsError ? .error : .success,
+                            message: inlineNotice
+                        )
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+
+            HStack(spacing: MoaiyUI.Spacing.md) {
+                Button("action_cancel") {
+                    dismiss()
+                }
+                .buttonStyle(.bordered)
+                .keyboardShortcut(.escape, modifiers: [])
+
+                Spacer()
+
+                Button("subkey_action_add") {
+                    showingAddSubkey = true
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.moaiyAccentV2)
+                .disabled(viewModel.isApplyingChanges)
+            }
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 600, idealWidth: 760, maxWidth: 980, minHeight: 560, idealHeight: 720, maxHeight: 920)
+        .moaiySheetSize(.management, maxHeight: 720)
         .task {
             await viewModel.loadSubkeys(for: key)
         }
-        .moaiyPromptAlertHost(alert: $promptAlert)
+        .sheet(isPresented: $showingAddSubkey) {
+            addSubkeySheet
+        }
+        .sheet(isPresented: selectedSubkeyPresented) {
+            if let selectedSubkey {
+                subkeyEditor(for: selectedSubkey)
+                    .moaiyPromptAlertHost(alert: $promptAlert)
+            }
+        }
+    }
+
+    private var selectedSubkeyPresented: Binding<Bool> {
+        Binding(
+            get: { selectedSubkeyFingerprint != nil },
+            set: { isPresented in
+                if !isPresented {
+                    selectedSubkeyFingerprint = nil
+                }
+            }
+        )
+    }
+
+    private var addSubkeySheet: some View {
+        MoaiySheetChrome(
+            title: "subkey_add_title",
+            isCloseDisabled: viewModel.isApplyingChanges,
+            onClose: { showingAddSubkey = false }
+        ) {
+            VStack(alignment: .leading, spacing: MoaiyUI.Spacing.md) {
+                if inlineNoticeIsError, let inlineNotice {
+                    MoaiyInlineNotice(tone: .error, message: inlineNotice)
+                }
+
+                Picker("subkey_usage_title", selection: $selectedUsage) {
+                    ForEach(SubkeyUsage.allCases) { usage in
+                        Text(usage.localizedName)
+                            .tag(usage)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                Picker("subkey_expiration_title", selection: $newSubkeyExpirationPreset) {
+                    ForEach(SubkeyExpirationPreset.allCases) { preset in
+                        Text(LocalizedStringKey(preset.titleKey))
+                            .tag(preset)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                if newSubkeyExpirationPreset == .custom {
+                    DatePicker(
+                        "subkey_expiration_custom_date",
+                        selection: $newSubkeyCustomDate,
+                        in: Date()...,
+                        displayedComponents: .date
+                    )
+                    .datePickerStyle(.compact)
+                }
+
+                SecureInputField(
+                    placeholder: "subkey_passphrase_placeholder",
+                    text: $addSubkeyPassphrase
+                )
+            }
+        } footer: {
+            HStack {
+                Button("action_cancel") {
+                    showingAddSubkey = false
+                }
+                .buttonStyle(.bordered)
+                .keyboardShortcut(.escape, modifiers: [])
+
+                Spacer()
+
+                Button(action: addSubkey) {
+                    if viewModel.isApplyingChanges {
+                        ProgressView()
+                            .scaleEffect(0.8)
+                    } else {
+                        Text("subkey_action_add")
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Color.moaiyAccentV2)
+                .disabled(viewModel.isApplyingChanges)
+            }
+        }
+        .moaiySheetSize(.standard)
+    }
+
+    private func subkeyEditor(for selectedSubkey: GPGSubkey) -> some View {
+        MoaiySheetChrome(
+            title: "subkey_update_expiration_title",
+            isCloseDisabled: viewModel.isApplyingChanges,
+            onClose: { dismissSubkeyEditor() }
+        ) {
+            VStack(alignment: .leading, spacing: MoaiyUI.Spacing.md) {
+                if inlineNoticeIsError, let inlineNotice {
+                    MoaiyInlineNotice(tone: .error, message: inlineNotice)
+                }
+
+                Text(String(
+                    format: AppLocalization.string("subkey_selected_fingerprint_format"),
+                    selectedSubkey.fingerprint
+                ))
+                .font(.caption)
+                .foregroundStyle(Color.moaiyTextSecondary)
+                .textSelection(.enabled)
+
+                Picker("subkey_expiration_title", selection: $updateExpirationPreset) {
+                    ForEach(SubkeyExpirationPreset.allCases) { preset in
+                        Text(LocalizedStringKey(preset.titleKey))
+                            .tag(preset)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                if updateExpirationPreset == .custom {
+                    DatePicker(
+                        "subkey_expiration_custom_date",
+                        selection: $updateCustomDate,
+                        in: Date()...,
+                        displayedComponents: .date
+                    )
+                    .datePickerStyle(.compact)
+                }
+
+                SecureInputField(
+                    placeholder: "subkey_passphrase_placeholder",
+                    text: $updatePassphrase
+                )
+
+                Picker("revocation_reason_title", selection: $revokeReason) {
+                    ForEach(RevocationReason.allCases) { reason in
+                        Text(reason.localizedName)
+                            .tag(reason)
+                    }
+                }
+                .pickerStyle(.menu)
+
+                TextField("revocation_description_placeholder", text: $revokeDescription)
+                    .textFieldStyle(.roundedBorder)
+            }
+        } footer: {
+            VStack(alignment: .leading, spacing: MoaiyUI.Spacing.md) {
+                HStack(spacing: 12) {
+                    Button("action_cancel") {
+                        dismissSubkeyEditor()
+                    }
+                    .buttonStyle(.bordered)
+                    .keyboardShortcut(.escape, modifiers: [])
+
+                    Spacer()
+
+                    Button(action: {
+                        updateSubkeyExpiration(for: selectedSubkey)
+                    }) {
+                        if viewModel.isApplyingChanges {
+                            ProgressView()
+                                .scaleEffect(0.8)
+                        } else {
+                            Text("subkey_action_update_expiration")
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Color.moaiyAccentV2)
+                    .disabled(viewModel.isApplyingChanges)
+                }
+
+                HStack(spacing: 12) {
+                    Button("subkey_action_disable") {
+                        disableSubkey(selectedSubkey)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(viewModel.isApplyingChanges || selectedSubkey.isHighRisk)
+
+                    Button("subkey_action_enable") {
+                        enableSubkey(selectedSubkey)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(viewModel.isApplyingChanges || !selectedSubkey.canEnableLifecycleOperation)
+
+                    Spacer()
+
+                    Button("subkey_action_revoke", role: .destructive) {
+                        confirmRevokeSubkey(selectedSubkey)
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(viewModel.isApplyingChanges || selectedSubkey.status == .revoked)
+                }
+            }
+        }
+        .moaiySheetSize(.standard)
+    }
+
+    private func dismissSubkeyEditor() {
+        selectedSubkeyFingerprint = nil
+        updatePassphrase = ""
+        revokeDescription = ""
+    }
+
+    private func confirmRevokeSubkey(_ subkey: GPGSubkey) {
+        promptAlert = PromptAlertContent.revokeSubkeyConfirmation {
+            revokeSubkey(subkey)
+        }
+    }
+
+    private func noteSuccess(_ message: String) {
+        inlineNoticeIsError = false
+        inlineNotice = message
+    }
+
+    private func noteFailure(_ error: Error) {
+        inlineNoticeIsError = true
+        inlineNotice = UserFacingErrorMapper.message(for: error, context: .keyEdit)
     }
 
     private func addSubkey() {
@@ -795,9 +896,10 @@ struct SubkeyManagementSheet: View {
                     passphrase: addSubkeyPassphrase.isEmpty ? nil : addSubkeyPassphrase
                 )
                 addSubkeyPassphrase = ""
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("subkey_add_success"))
+                showingAddSubkey = false
+                noteSuccess(AppLocalization.string("subkey_add_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                noteFailure(error)
             }
         }
     }
@@ -811,11 +913,10 @@ struct SubkeyManagementSheet: View {
                     expiresAt: updateExpirationPreset.resolveDate(customDate: updateCustomDate),
                     passphrase: updatePassphrase.isEmpty ? nil : updatePassphrase
                 )
-                selectedSubkeyFingerprint = nil
-                updatePassphrase = ""
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("subkey_update_expiration_success"))
+                dismissSubkeyEditor()
+                noteSuccess(AppLocalization.string("subkey_update_expiration_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                noteFailure(error)
             }
         }
     }
@@ -828,9 +929,9 @@ struct SubkeyManagementSheet: View {
                     subkeyFingerprint: subkey.fingerprint,
                     passphrase: updatePassphrase.isEmpty ? nil : updatePassphrase
                 )
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("subkey_update_expiration_success"))
+                noteSuccess(AppLocalization.string("subkey_update_expiration_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                noteFailure(error)
             }
         }
     }
@@ -844,9 +945,9 @@ struct SubkeyManagementSheet: View {
                     expiresAt: updateExpirationPreset.resolveDate(customDate: updateCustomDate),
                     passphrase: updatePassphrase.isEmpty ? nil : updatePassphrase
                 )
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("subkey_update_expiration_success"))
+                noteSuccess(AppLocalization.string("subkey_update_expiration_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                noteFailure(error)
             }
         }
     }
@@ -861,12 +962,10 @@ struct SubkeyManagementSheet: View {
                     description: revokeDescription,
                     passphrase: updatePassphrase.isEmpty ? nil : updatePassphrase
                 )
-                selectedSubkeyFingerprint = nil
-                updatePassphrase = ""
-                revokeDescription = ""
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("subkey_revoke_success"))
+                dismissSubkeyEditor()
+                noteSuccess(AppLocalization.string("subkey_revoke_success"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                noteFailure(error)
             }
         }
     }
@@ -1097,7 +1196,8 @@ struct OwnerTrustTransferSheet: View {
 
     @State private var isExporting = false
     @State private var isImporting = false
-    @State private var promptAlert: PromptAlertContent?
+    @State private var inlineNotice: String?
+    @State private var inlineNoticeIsError = false
 
     var body: some View {
         VStack(spacing: MoaiyUI.Spacing.xl) {
@@ -1164,12 +1264,26 @@ struct OwnerTrustTransferSheet: View {
             .padding(MoaiyUI.Spacing.md)
             .moaiyCardStyle()
 
-            Spacer()
+            if let inlineNotice {
+                MoaiyInlineNotice(
+                    tone: inlineNoticeIsError ? .error : .success,
+                    message: inlineNotice
+                )
+            }
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 520, idealWidth: 620, maxWidth: 760, minHeight: 420, idealHeight: 520, maxHeight: 700)
-        .moaiyPromptAlertHost(alert: $promptAlert)
+        .moaiySheetSize(.standard)
+    }
+
+    private func noteOwnerTrustSuccess(_ message: String) {
+        inlineNoticeIsError = false
+        inlineNotice = message
+    }
+
+    private func noteOwnerTrustFailure(_ error: Error) {
+        inlineNoticeIsError = true
+        inlineNotice = UserFacingErrorMapper.message(for: error, context: .trust)
     }
 
     private func exportOwnerTrust() {
@@ -1187,9 +1301,9 @@ struct OwnerTrustTransferSheet: View {
                 }
 
                 try data.write(to: outputURL, options: .atomic)
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("ownertrust_export_success_message"))
+                noteOwnerTrustSuccess(AppLocalization.string("ownertrust_export_success_message"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .trust, error: error)
+                noteOwnerTrustFailure(error)
             }
             isExporting = false
         }
@@ -1202,28 +1316,33 @@ struct OwnerTrustTransferSheet: View {
         Task {
             do {
                 try await viewModel.importOwnerTrust(from: inputURL)
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("ownertrust_import_success_message"))
+                noteOwnerTrustSuccess(AppLocalization.string("ownertrust_import_success_message"))
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .trust, error: error)
+                noteOwnerTrustFailure(error)
             }
             isImporting = false
         }
     }
 
     private func presentOwnerTrustSavePanel() -> URL? {
-        let panel = NSSavePanel()
-        panel.title = AppLocalization.string("action_export_ownertrust")
-        panel.nameFieldStringValue = "ownertrust.txt"
-        panel.canCreateDirectories = true
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(
+                defaultFileName: "ownertrust.txt",
+                title: AppLocalization.string("action_export_ownertrust"),
+                allowedExtensions: ["txt"],
+                canCreateDirectories: true
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func presentOwnerTrustImportPanel() -> URL? {
-        let panel = NSOpenPanel()
-        panel.title = AppLocalization.string("action_import_ownertrust")
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                title: AppLocalization.string("action_import_ownertrust"),
+                allowedExtensions: ["txt"]
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 }
@@ -1238,6 +1357,8 @@ struct RevocationCenterSheet: View {
     @State private var passphrase = ""
     @State private var isGenerating = false
     @State private var isImporting = false
+    @State private var inlineNotice: String?
+    @State private var inlineNoticeIsError = false
     @State private var promptAlert: PromptAlertContent?
 
     var body: some View {
@@ -1280,14 +1401,24 @@ struct RevocationCenterSheet: View {
                 TextField("revocation_description_placeholder", text: $reasonDescription)
                     .textFieldStyle(.roundedBorder)
 
-                SecureField("revocation_passphrase_placeholder", text: $passphrase)
-                    .textFieldStyle(.roundedBorder)
+                SecureInputField(
+                    title: "revocation_passphrase_placeholder",
+                    placeholder: "revocation_passphrase_placeholder",
+                    text: $passphrase
+                )
+
+                if let inlineNotice {
+                    MoaiyInlineNotice(
+                        tone: inlineNoticeIsError ? .error : .success,
+                        message: inlineNotice
+                    )
+                }
             }
             .padding(MoaiyUI.Spacing.md)
             .moaiyCardStyle()
 
             HStack(spacing: 12) {
-                Button(action: generateRevocationCertificate) {
+                Button(action: confirmGenerateRevocationCertificate) {
                     if isGenerating {
                         ProgressView()
                             .scaleEffect(0.8)
@@ -1299,7 +1430,7 @@ struct RevocationCenterSheet: View {
                 .tint(Color.moaiyAccentV2)
                 .disabled(isGenerating || isImporting)
 
-                Button(action: importRevocationCertificate) {
+                Button(action: confirmImportRevocationCertificate) {
                     if isImporting {
                         ProgressView()
                             .scaleEffect(0.8)
@@ -1310,13 +1441,23 @@ struct RevocationCenterSheet: View {
                 .buttonStyle(.bordered)
                 .disabled(isGenerating || isImporting)
             }
-
-            Spacer()
         }
         .padding(MoaiyUI.Spacing.xxl)
         .background(Color.moaiySurfaceBackground)
-        .moaiyModalAdaptiveSize(minWidth: 560, idealWidth: 700, maxWidth: 860, minHeight: 480, idealHeight: 620, maxHeight: 840)
+        .moaiySheetSize(.management)
         .moaiyPromptAlertHost(alert: $promptAlert)
+    }
+
+    private func confirmGenerateRevocationCertificate() {
+        promptAlert = PromptAlertContent.generateRevocationConfirmation {
+            generateRevocationCertificate()
+        }
+    }
+
+    private func confirmImportRevocationCertificate() {
+        promptAlert = PromptAlertContent.importRevocationConfirmation {
+            importRevocationCertificate()
+        }
     }
 
     private func generateRevocationCertificate() {
@@ -1340,9 +1481,11 @@ struct RevocationCenterSheet: View {
                 }
 
                 try certificateData.write(to: outputURL, options: .atomic)
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("revocation_success_message"))
+                inlineNoticeIsError = false
+                inlineNotice = AppLocalization.string("revocation_success_message")
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                inlineNoticeIsError = true
+                inlineNotice = UserFacingErrorMapper.message(for: error, context: .keyEdit)
             }
             isGenerating = false
         }
@@ -1355,28 +1498,35 @@ struct RevocationCenterSheet: View {
         Task {
             do {
                 try await viewModel.importRevocationCertificate(from: inputURL)
-                promptAlert = PromptAlertContent.success(message: AppLocalization.string("revocation_import_success_message"))
+                inlineNoticeIsError = false
+                inlineNotice = AppLocalization.string("revocation_import_success_message")
             } catch {
-                promptAlert = PromptAlertContent.failure(context: .keyEdit, error: error)
+                inlineNoticeIsError = true
+                inlineNotice = UserFacingErrorMapper.message(for: error, context: .keyEdit)
             }
             isImporting = false
         }
     }
 
     private func presentRevocationSavePanel() -> URL? {
-        let panel = NSSavePanel()
-        panel.title = AppLocalization.string("action_generate_revocation_certificate")
-        panel.nameFieldStringValue = "\(KeyActionFilePlanner.sanitizedKeyName(for: key.name))_revocation.asc"
-        panel.canCreateDirectories = true
+        let panel = MoaiyFilePanel.makeSavePanel(
+            MoaiyFilePanel.SaveOptions(
+                defaultFileName: "\(KeyActionFilePlanner.sanitizedKeyName(for: key.name))_revocation.asc",
+                title: AppLocalization.string("action_generate_revocation_certificate"),
+                allowedExtensions: ["asc"],
+                canCreateDirectories: true
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 
     private func presentRevocationImportPanel() -> URL? {
-        let panel = NSOpenPanel()
-        panel.title = AppLocalization.string("action_import_revocation_certificate")
-        panel.canChooseFiles = true
-        panel.canChooseDirectories = false
-        panel.allowsMultipleSelection = false
+        let panel = MoaiyFilePanel.makeOpenPanel(
+            MoaiyFilePanel.OpenOptions(
+                title: AppLocalization.string("action_import_revocation_certificate"),
+                allowedExtensions: ["asc"]
+            )
+        )
         return panel.runModal() == .OK ? panel.url : nil
     }
 }

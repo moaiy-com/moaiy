@@ -383,43 +383,22 @@ Padding: 4px 10px
 Font: Caption 1 (12pt Medium)
 ```
 
-### 7.8 Alerts & Notifications
+### 7.8 Feedback
 
-#### Success Alert
-```
-┌─────────────────────────────────────────────────┐
-│  ✅ Encryption Complete                          │
-│  ─────────────────────────────────────────────  │
-│  File successfully encrypted and saved to:       │
-│  ~/Documents/Encrypted/secret.txt.gpg            │
-│                                                 │
-│  [Open Folder] [Done]                            │
-└─────────────────────────────────────────────────┘
+Follow Apple’s Human Interface Guidelines for macOS (Alerts, Notifications, and Modality). Alerts interrupt, so they are only for a decision or a condition that blocks progress. Moaiy uses the system `.alert`. It does not draw custom success or error cards, and it does not add a toast.
 
-Background: #F0FFF4
-Border: 1px solid #9AE6B4
-Icon: ✅ in #48BB78
-```
+| Situation | UI | Why |
+| --- | --- | --- |
+| Blocking error | Native `.alert` | An alert is for something that stops the person from continuing until they acknowledge it. |
+| Recoverable error inside the current sheet | Inline `MoaiyInlineNotice` | The person can correct the field or retry without a second interruption. |
+| Recoverable error that needs a choice, such as Retry | Native `.alert` | The person has to pick an action before the task can continue. |
+| Significant confirmation that does not destroy data | Native `.alert`, warning style (confirm button is not destructive) | Confirm before a serious step. Reserve the red destructive role for irreversible loss. Empty-passphrase create and encrypt-to-untrusted use this style. |
+| Destructive confirmation (delete, revoke) | Native `.alert` with a `.destructive` button and Cancel | Name the irreversible action and give a safe way out. |
+| Short success | Update the current sheet or the key list (`MoaiyOperationSuccess` or an inline notice) | Do not announce a routine completion with an alert. macOS has no standard toast; the updated interface is the confirmation. |
+| Several file results, or a result that offers Open in Finder | `OperationResultSheet` | A sheet carries a list and a secondary action that an alert cannot. |
+| General notice that does not block the task | Inline banner | Notifications are for timely information outside the current focus. In-app FYI stays next to the work. |
 
-#### Error Alert
-```
-┌─────────────────────────────────────────────────┐
-│  ❌ Decryption Failed                             │
-│  ─────────────────────────────────────────────  │
-│  Analysis:                                       │
-│  This file was encrypted for a different key     │
-│                                                 │
-│  Suggested actions:                              │
-│  • Check whether you have the matching key       │
-│  • Contact the sender                            │
-│                                                 │
-│  [Check My Keys] [Contact Support]               │
-└─────────────────────────────────────────────────┘
-
-Background: #FFF5F5
-Border: 1px solid #FED7D7
-Icon: ❌ in #FC8181
-```
+`MoaiyFeedbackPolicy` is the code-side map of this table. `PromptAlertContent.warningConfirmation` and `destructiveConfirmation` are the two confirmation styles.
 
 ### 7.9 Tooltips
 
@@ -438,31 +417,32 @@ Max Width: 250px
 Shadow: Level 2
 ```
 
-### 7.10 Modal Dialogs
+### 7.10 Sheets
+
+Sheets use `MoaiySheetChrome`: a title (and optional subtitle), a body, and a footer that stays outside any `ScrollView`. Close is the trailing `xmark.circle.fill`. Cancel is the leading footer button. The primary action is trailing.
+
+Width tiers (`MoaiyUI.SheetTier`), applied with `moaiySheetSize`. Height hugs the content. Do not set a tall `minHeight` or push the footer down with `Spacer()`.
+
+| Tier | Use | Min / ideal / max width |
+| --- | --- | --- |
+| `credential` | Passphrase, password, PIN | 360 / 420 / 520 |
+| `standard` | Create, import, sign, trust, upload, results | 500 / 580 / 720 |
+| `management` | Edit, subkeys, revocation | 600 / 720 / 860 |
+
+Credential fields share `SecureInputField` (visibility toggle, Return to submit) inside `CredentialInputSheet` for a standalone unlock, or inline when the passphrase is one field of a larger form.
+
+File picking uses `MoaiyFilePanel` around `NSOpenPanel` / `NSSavePanel`. The app does not build its own file browser.
 
 ```
 ┌─────────────────────────────────────────────────┐
-│  🔐 Password Required                     [×]   │
+│  Title                                     [×]  │
+│  Subtitle                                        │
 ├─────────────────────────────────────────────────┤
-│                                                 │
-│  Enter your key passphrase to continue:          │
-│                                                 │
-│  Passphrase: [••••••••••••] [👁]                │
-│                                                 │
-│  ☐ Remember passphrase (5 minutes)               │
-│                                                 │
-│  💡 This is the passphrase set during key setup  │
-│                                                 │
+│  Body (scroll only when the content exceeds     │
+│  the safe height; buttons are not inside it)    │
 ├─────────────────────────────────────────────────┤
-│                    [Cancel] [Confirm]            │
+│  [Cancel]                          [Primary]    │
 └─────────────────────────────────────────────────┘
-
-Width: 440px
-Background: Surface
-Shadow: Level 4
-Border Radius: 12px
-Header: Title 3
-Footer: Buttons right-aligned
 ```
 
 ---
