@@ -343,7 +343,7 @@ if [[ "$SUPPORTS_X86_64" == true ]]; then
   "signing_mode": "$EFFECTIVE_SIGNING_MODE",
   "pqc_compatibility_caveat": {
     "enabled": true,
-    "algorithm": "Kyber-768 hybrid OpenPGP"
+    "algorithm": "ML-KEM-768 + Brainpool hybrid OpenPGP"
   },
   "built_at_utc": "$built_at_utc"
 }
@@ -371,7 +371,7 @@ else
   "signing_mode": "$EFFECTIVE_SIGNING_MODE",
   "pqc_compatibility_caveat": {
     "enabled": true,
-    "algorithm": "Kyber-768 hybrid OpenPGP"
+    "algorithm": "ML-KEM-768 + Brainpool hybrid OpenPGP"
   },
   "built_at_utc": "$built_at_utc"
 }

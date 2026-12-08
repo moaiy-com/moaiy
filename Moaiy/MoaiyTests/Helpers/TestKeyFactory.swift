@@ -469,7 +469,7 @@ extension TestGPGHome {
         let result = try await execute(arguments: ["--with-colons", "--list-config"])
         let capabilities = GPGCapabilities.parseListConfig(result.stdout ?? "")
         guard capabilities.supportsKyber else {
-            throw GPGError.unsupportedKeyType("Kyber-768")
+            throw GPGError.unsupportedKeyType("ML-KEM-768 + Brainpool")
         }
     }
 

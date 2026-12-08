@@ -10,7 +10,7 @@ import Darwin
 
 signal(SIGPIPE, SIG_IGN)
 
-let versionString = "1.0.6"
+let versionString = "1.0.7"
 
 struct CLIStatus: Codable {
     let version: String
@@ -34,7 +34,7 @@ func printUsage() {
         moaiy <subcommand> [options]
 
     SUBCOMMANDS:
-        status       Check cryptographic backend status and PQC/Kyber capability
+        status       Check cryptographic backend status and ML-KEM-768 + Brainpool capability
         list-keys    List available keys in the keyring
         encrypt      Encrypt a file for designated recipient(s)
         decrypt      Decrypt a ciphertext file
@@ -199,7 +199,7 @@ func checkStatus(gpgHomeURL: URL, jsonOutput: Bool) {
         print("Moaiy CLI Version: \(status.version)")
         print("GPG Engine Ready:  \(status.gpgAvailable ? "YES (\(status.gpgPath ?? ""))" : "NO")")
         print("GPG Home Path:     \(status.gpgHome ?? "none")")
-        print("PQC Kyber Support: \(status.supportsKyber ? "Available" : "Standard")")
+        print("PQC (ML-KEM-768 + Brainpool): \(status.supportsKyber ? "Available" : "Standard")")
     }
 }
 

@@ -604,7 +604,7 @@ struct SecurityHardeningFlowTests {
         try await waitForServiceReady(service)
 
         guard service.capabilities.supportsKyber else {
-            throw GPGError.unsupportedKeyType("Kyber-768")
+            throw GPGError.unsupportedKeyType("ML-KEM-768 + Brainpool")
         }
 
         let externalHome = try TestGPGHome.make(prefix: "p7-migration-pqc")

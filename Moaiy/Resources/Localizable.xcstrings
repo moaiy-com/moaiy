@@ -51445,67 +51445,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This template requires Kyber-768 support in the embedded GPG runtime. Update GPG before applying it."
+            "value": "This template requires ML-KEM-768 + Brainpool support in the embedded GPG runtime. Update GPG before applying it."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "此模板需要内置 GPG 运行时支持 Kyber-768。请先更新 GPG 后再应用。"
+            "value": "此模板需要内置 GPG 运行时支持 ML-KEM-768 + Brainpool。请先更新 GPG 后再应用。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta plantilla requiere soporte Kyber-768 en el entorno GPG integrado. Actualice GPG antes de aplicarla."
+            "value": "Esta plantilla requiere soporte ML-KEM-768 + Brainpool en el entorno GPG integrado. Actualice GPG antes de aplicarla."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este modelo requer suporte a Kyber-768 no runtime GPG integrado. Atualize o GPG antes de aplicá-lo."
+            "value": "Este modelo requer suporte a ML-KEM-768 + Brainpool no runtime GPG integrado. Atualize o GPG antes de aplicá-lo."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "इस टेम्पलेट के लिए एम्बेडेड GPG रनटाइम में Kyber-768 समर्थन आवश्यक है। इसे लागू करने से पहले GPG अपडेट करें।"
+            "value": "इस टेम्पलेट के लिए एम्बेडेड GPG रनटाइम में ML-KEM-768 + Brainpool समर्थन आवश्यक है। इसे लागू करने से पहले GPG अपडेट करें।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يتطلب هذا القالب دعم Kyber-768 في بيئة GPG المضمنة. حدّث GPG قبل تطبيقه."
+            "value": "يتطلب هذا القالب دعم ML-KEM-768 + Brainpool في بيئة GPG المضمنة. حدّث GPG قبل تطبيقه."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce modèle nécessite la prise en charge de Kyber-768 dans l’environnement GPG intégré. Mettez GPG à jour avant de l’appliquer."
+            "value": "Ce modèle nécessite la prise en charge de ML-KEM-768 + Brainpool dans l’environnement GPG intégré. Mettez GPG à jour avant de l’appliquer."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Vorlage erfordert Kyber-768-Unterstützung in der eingebetteten GPG-Laufzeit. Aktualisieren Sie GPG, bevor Sie sie anwenden."
+            "value": "Diese Vorlage erfordert ML-KEM-768 + Brainpool-Unterstützung in der eingebetteten GPG-Laufzeit. Aktualisieren Sie GPG, bevor Sie sie anwenden."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このテンプレートには内蔵 GPG ランタイムの Kyber-768 対応が必要です。適用する前に GPG を更新してください。"
+            "value": "このテンプレートには内蔵 GPG ランタイムの ML-KEM-768 + Brainpool 対応が必要です。適用する前に GPG を更新してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 템플릿은 내장 GPG 런타임의 Kyber-768 지원이 필요합니다. 적용하기 전에 GPG를 업데이트하세요."
+            "value": "이 템플릿은 내장 GPG 런타임의 ML-KEM-768 + Brainpool 지원이 필요합니다. 적용하기 전에 GPG를 업데이트하세요."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Для этого шаблона нужна поддержка Kyber-768 во встроенной среде GPG. Обновите GPG перед применением."
+            "value": "Для этого шаблона нужна поддержка ML-KEM-768 + Brainpool во встроенной среде GPG. Обновите GPG перед применением."
           }
         }
       }
@@ -51937,67 +51937,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Post-Quantum Hybrid (Kyber-768)"
+            "value": "Post-Quantum Hybrid (ML-KEM-768 + Brainpool)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "抗量子混合（Kyber-768）"
+            "value": "抗量子混合（ML-KEM-768 + Brainpool）"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Híbrido poscuántico (Kyber-768)"
+            "value": "Híbrido poscuántico (ML-KEM-768 + Brainpool)"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Híbrido pós-quântico (Kyber-768)"
+            "value": "Híbrido pós-quântico (ML-KEM-768 + Brainpool)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पोस्ट-क्वांटम हाइब्रिड (Kyber-768)"
+            "value": "पोस्ट-क्वांटम हाइब्रिड (ML-KEM-768 + Brainpool)"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هجين ما بعد الكم (Kyber-768)"
+            "value": "هجين ما بعد الكم (ML-KEM-768 + Brainpool)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hybride post-quantique (Kyber-768)"
+            "value": "Hybride post-quantique (ML-KEM-768 + Brainpool)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Post-Quanten-Hybrid (Kyber-768)"
+            "value": "Post-Quanten-Hybrid (ML-KEM-768 + Brainpool)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポスト量子ハイブリッド（Kyber-768）"
+            "value": "ポスト量子ハイブリッド（ML-KEM-768 + Brainpool）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "양자 내성 하이브리드(Kyber-768)"
+            "value": "양자 내성 하이브리드(ML-KEM-768 + Brainpool)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Постквантовый гибрид (Kyber-768)"
+            "value": "Постквантовый гибрид (ML-KEM-768 + Brainpool)"
           }
         }
       }
@@ -52079,67 +52079,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Post-Quantum Hybrid (ML-KEM-768)"
+            "value": "Post-Quantum Hybrid (ML-KEM-768 + Brainpool)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "抗量子混合（ML-KEM-768）"
+            "value": "抗量子混合（ML-KEM-768 + Brainpool）"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Híbrido poscuántico (ML-KEM-768)"
+            "value": "Híbrido poscuántico (ML-KEM-768 + Brainpool)"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Híbrido pós-quântico (ML-KEM-768)"
+            "value": "Híbrido pós-quântico (ML-KEM-768 + Brainpool)"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पोस्ट-क्वांटम हाइब्रिड (ML-KEM-768)"
+            "value": "पोस्ट-क्वांटम हाइब्रिड (ML-KEM-768 + Brainpool)"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هجين ما بعد الكم (ML-KEM-768)"
+            "value": "هجين ما بعد الكم (ML-KEM-768 + Brainpool)"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hybride post-quantique (ML-KEM-768)"
+            "value": "Hybride post-quantique (ML-KEM-768 + Brainpool)"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Post-Quanten-Hybrid (ML-KEM-768)"
+            "value": "Post-Quanten-Hybrid (ML-KEM-768 + Brainpool)"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ポスト量子ハイブリッド（ML-KEM-768）"
+            "value": "ポスト量子ハイブリッド（ML-KEM-768 + Brainpool）"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "양자 내성 하이브리드(ML-KEM-768)"
+            "value": "양자 내성 하이브리드(ML-KEM-768 + Brainpool)"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Постквантовый гибрид (ML-KEM-768)"
+            "value": "Постквантовый гибрид (ML-KEM-768 + Brainpool)"
           }
         }
       }
@@ -52150,67 +52150,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 + ECC"
+            "value": "ML-KEM-768 + Brainpool"
           }
         }
       }
@@ -52221,67 +52221,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The saved post-quantum default is unavailable because this GPG build does not support Kyber-768."
+            "value": "The saved post-quantum default is unavailable because this GPG build does not support ML-KEM-768 + Brainpool."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已保存的抗量子默认值不可用，因为当前 GPG 构建不支持 Kyber-768。"
+            "value": "已保存的抗量子默认值不可用，因为当前 GPG 构建不支持 ML-KEM-768 + Brainpool。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El valor predeterminado poscuántico guardado no está disponible porque esta versión de GPG no admite Kyber-768."
+            "value": "El valor predeterminado poscuántico guardado no está disponible porque esta versión de GPG no admite ML-KEM-768 + Brainpool."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O padrão pós-quântico salvo não está disponível porque esta versão do GPG não oferece suporte ao Kyber-768."
+            "value": "O padrão pós-quântico salvo não está disponível porque esta versão do GPG não oferece suporte ao ML-KEM-768 + Brainpool."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सहेजा गया पोस्ट-क्वांटम डिफ़ॉल्ट उपलब्ध नहीं है क्योंकि यह GPG बिल्ड Kyber-768 का समर्थन नहीं करता।"
+            "value": "सहेजा गया पोस्ट-क्वांटम डिफ़ॉल्ट उपलब्ध नहीं है क्योंकि यह GPG बिल्ड ML-KEM-768 + Brainpool का समर्थन नहीं करता।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الإعداد الافتراضي المحفوظ لما بعد الكم غير متاح لأن إصدار GPG هذا لا يدعم Kyber-768."
+            "value": "الإعداد الافتراضي المحفوظ لما بعد الكم غير متاح لأن إصدار GPG هذا لا يدعم ML-KEM-768 + Brainpool."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La valeur post-quantique enregistrée n’est pas disponible, car cette version de GPG ne prend pas en charge Kyber-768."
+            "value": "La valeur post-quantique enregistrée n’est pas disponible, car cette version de GPG ne prend pas en charge ML-KEM-768 + Brainpool."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der gespeicherte Post-Quanten-Standard ist nicht verfügbar, weil diese GPG-Version Kyber-768 nicht unterstützt."
+            "value": "Der gespeicherte Post-Quanten-Standard ist nicht verfügbar, weil diese GPG-Version ML-KEM-768 + Brainpool nicht unterstützt."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "保存済みのポスト量子デフォルトは、この GPG ビルドが Kyber-768 に対応していないため使用できません。"
+            "value": "保存済みのポスト量子デフォルトは、この GPG ビルドが ML-KEM-768 + Brainpool に対応していないため使用できません。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "저장된 양자 내성 기본값은 이 GPG 빌드가 Kyber-768을 지원하지 않아 사용할 수 없습니다."
+            "value": "저장된 양자 내성 기본값은 이 GPG 빌드가 ML-KEM-768 + Brainpool을 지원하지 않아 사용할 수 없습니다."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сохраненный постквантовый вариант по умолчанию недоступен, потому что эта сборка GPG не поддерживает Kyber-768."
+            "value": "Сохраненный постквантовый вариант по умолчанию недоступен, потому что эта сборка GPG не поддерживает ML-KEM-768 + Brainpool."
           }
         }
       }
@@ -52292,67 +52292,67 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 keys require OpenPGP apps with post-quantum support. Use RSA-4096 when broad compatibility matters."
+            "value": "ML-KEM-768 + Brainpool keys require OpenPGP apps with post-quantum support. Use RSA-4096 when broad compatibility matters."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 密钥需要支持抗量子的 OpenPGP 应用。需要广泛兼容时请使用 RSA-4096。"
+            "value": "ML-KEM-768 + Brainpool 密钥需要支持抗量子的 OpenPGP 应用。需要广泛兼容时请使用 RSA-4096。"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las claves Kyber-768 requieren apps OpenPGP con soporte poscuántico. Use RSA-4096 cuando necesite amplia compatibilidad."
+            "value": "Las claves ML-KEM-768 + Brainpool requieren apps OpenPGP con soporte poscuántico. Use RSA-4096 cuando necesite amplia compatibilidad."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaves Kyber-768 exigem apps OpenPGP com suporte pós-quântico. Use RSA-4096 quando a compatibilidade ampla for importante."
+            "value": "Chaves ML-KEM-768 + Brainpool exigem apps OpenPGP com suporte pós-quântico. Use RSA-4096 quando a compatibilidade ampla for importante."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 कुंजियों के लिए पोस्ट-क्वांटम समर्थन वाले OpenPGP ऐप चाहिए। व्यापक अनुकूलता चाहिए तो RSA-4096 का उपयोग करें।"
+            "value": "ML-KEM-768 + Brainpool कुंजियों के लिए पोस्ट-क्वांटम समर्थन वाले OpenPGP ऐप चाहिए। व्यापक अनुकूलता चाहिए तो RSA-4096 का उपयोग करें।"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تتطلب مفاتيح Kyber-768 تطبيقات OpenPGP تدعم ما بعد الكم. استخدم RSA-4096 عند الحاجة إلى توافق واسع."
+            "value": "تتطلب مفاتيح ML-KEM-768 + Brainpool تطبيقات OpenPGP تدعم ما بعد الكم. استخدم RSA-4096 عند الحاجة إلى توافق واسع."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les clés Kyber-768 nécessitent des apps OpenPGP compatibles post-quantique. Utilisez RSA-4096 si une large compatibilité est importante."
+            "value": "Les clés ML-KEM-768 + Brainpool nécessitent des apps OpenPGP compatibles post-quantique. Utilisez RSA-4096 si une large compatibilité est importante."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768-Schlüssel erfordern OpenPGP-Apps mit Post-Quanten-Unterstützung. Verwenden Sie RSA-4096, wenn breite Kompatibilität wichtig ist."
+            "value": "ML-KEM-768 + Brainpool-Schlüssel erfordern OpenPGP-Apps mit Post-Quanten-Unterstützung. Verwenden Sie RSA-4096, wenn breite Kompatibilität wichtig ist."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 キーにはポスト量子対応の OpenPGP アプリが必要です。広い互換性が必要な場合は RSA-4096 を使用してください。"
+            "value": "ML-KEM-768 + Brainpool キーにはポスト量子対応の OpenPGP アプリが必要です。広い互換性が必要な場合は RSA-4096 を使用してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kyber-768 키에는 양자 내성 지원 OpenPGP 앱이 필요합니다. 폭넓은 호환성이 중요하면 RSA-4096을 사용하세요."
+            "value": "ML-KEM-768 + Brainpool 키에는 양자 내성 지원 OpenPGP 앱이 필요합니다. 폭넓은 호환성이 중요하면 RSA-4096을 사용하세요."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ключам Kyber-768 нужны приложения OpenPGP с постквантовой поддержкой. Если важна широкая совместимость, используйте RSA-4096."
+            "value": "Ключам ML-KEM-768 + Brainpool нужны приложения OpenPGP с постквантовой поддержкой. Если важна широкая совместимость, используйте RSA-4096."
           }
         }
       }

@@ -21,7 +21,7 @@ Moaiy (`com.moaiy.app`) is an independent macOS graphical frontend written in Sw
 
 ### Runtime policy (GnuPG 2.5.24)
 
-Default key generation stays LibrePGP `--quick-gen-key … pqc` (Kyber-768 hybrid, curve token `ky768_bp256`, public-key algorithm id `8`, with an ECC primary). Moaiy does not switch default generation to RFC 9980.
+Default key generation stays LibrePGP `--quick-gen-key … pqc`. On GnuPG 2.5.24 that preset is a Brainpool P-384 signing primary plus an encryption subkey `ky768_bp256` (ML-KEM-768 with Brainpool P-256, public-key algorithm id `8`). The user-facing name is ML-KEM-768 + Brainpool. Moaiy does not switch default generation to RFC 9980.
 
 GnuPG 2.5.23 added `--allow-9980` so `gpg` can read RFC 9980 structures when an external policy requires it. Moaiy passes that option on commands that consume existing OpenPGP data (import, list, export, encrypt, decrypt, verify, and related key maintenance). It is not passed to key generation or to `--list-config`. Encrypting to an existing LibrePGP Kyber key still produces algorithm id `8` packets. This read path is not a claim that Moaiy is quantum-proof, and it is not a remediation for GPGME CVE-2026-129975 (Moaiy does not ship or link GPGME). Strict IETF-only implementations may still be unable to use LibrePGP Kyber keys created here.
 
