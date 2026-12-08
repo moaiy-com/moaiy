@@ -473,6 +473,36 @@ struct GPGServiceTests {
             "default",
             "never"
         ])
+        #expect(arguments.contains("pqc"))
+        #expect(!arguments.contains("--allow-9980"))
+    }
+
+    @Test("RFC 9980 read policy does not change LibrePGP key generation")
+    func commandBuilder_rfc9980ReadPolicySkipsKeyGeneration() {
+        let userID = "Test User <test@example.com>"
+        let generated = GPGCommandBuilder.postQuantumHybridKeyGenerationArguments(userID: userID)
+        #expect(GPGCommandBuilder.applyingRFC9980ReadPolicy(to: generated) == generated)
+
+        let classical = ["--batch", "--gen-key", "--status-fd", "1"]
+        #expect(GPGCommandBuilder.applyingRFC9980ReadPolicy(to: classical) == classical)
+
+        let subkey = ["--batch", "--quick-add-key", "--", "FINGERPRINT", "cv25519", "encr", "never"]
+        #expect(!GPGCommandBuilder.applyingRFC9980ReadPolicy(to: subkey).contains("--allow-9980"))
+    }
+
+    @Test("RFC 9980 read policy prefixes consume commands and skips capability listing")
+    func commandBuilder_rfc9980ReadPolicyPrefixesConsumeCommands() {
+        let decrypt = GPGService.encryptedRecipientProbeArguments(
+            outputPath: "/tmp/out",
+            sourcePath: "/tmp/in"
+        )
+        let once = GPGCommandBuilder.applyingRFC9980ReadPolicy(to: decrypt)
+        #expect(once.first == "--allow-9980")
+        #expect(Array(once.dropFirst()) == decrypt)
+        #expect(GPGCommandBuilder.applyingRFC9980ReadPolicy(to: once) == once)
+
+        let config = ["--with-colons", "--list-config"]
+        #expect(GPGCommandBuilder.applyingRFC9980ReadPolicy(to: config) == config)
     }
 
     @Test("Post-quantum hybrid generation input keeps passphrase in stdin")

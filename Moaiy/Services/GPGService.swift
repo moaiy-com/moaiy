@@ -2782,7 +2782,7 @@ final class GPGService: SubkeyManaging {
 
         return try await streamingPipeline.executeStreamingFileOperation(
             executableURL: gpgURL,
-            arguments: arguments,
+            arguments: GPGCommandBuilder.applyingRFC9980ReadPolicy(to: arguments),
             environment: [:],
             gpgHome: gpgHome,
             sourceURL: sourceURL,
@@ -2833,7 +2833,7 @@ final class GPGService: SubkeyManaging {
             let capturedNormalizedKey = normalizedPreferredSecretKey
             return try await streamingPipeline.executeStreamingFileOperation(
                 executableURL: gpgURL,
-                arguments: arguments,
+                arguments: GPGCommandBuilder.applyingRFC9980ReadPolicy(to: arguments),
                 environment: [:],
                 gpgHome: gpgHome,
                 sourceURL: sourceURL,
@@ -2876,7 +2876,7 @@ final class GPGService: SubkeyManaging {
 
         return try await streamingPipeline.executeStreamingFileOperation(
             executableURL: gpgURL,
-            arguments: arguments,
+            arguments: GPGCommandBuilder.applyingRFC9980ReadPolicy(to: arguments),
             environment: [:],
             gpgHome: gpgHome,
             sourceURL: sourceURL,
@@ -3905,7 +3905,7 @@ final class GPGService: SubkeyManaging {
         
         return try await processExecutor.execute(
             executableURL: gpgURL,
-            arguments: arguments,
+            arguments: GPGCommandBuilder.applyingRFC9980ReadPolicy(to: arguments),
             environment: environment,
             gpgHome: gpgHome,
             input: input,
@@ -5686,6 +5686,86 @@ enum RevocationReason: String, CaseIterable, Identifiable {
 }
 
 enum GPGCommandBuilder {
+    /// GnuPG 2.5.23+ switch that lets `gpg` read RFC 9980 structures.
+    /// It is not a generation mode. Moaiy still creates LibrePGP `pqc` / Kyber-768 keys.
+    static let rfc9980ReadOption = "--allow-9980"
+
+    private static let keyGenerationOptions: Set<String> = [
+        "--quick-gen-key",
+        "--quick-generate-key",
+        "--gen-key",
+        "--generate-key",
+        "--full-gen-key",
+        "--full-generate-key",
+        "--quick-add-key",
+        "--quick-add-adsk"
+    ]
+
+    /// Commands that consume existing OpenPGP data. Key generation and
+    /// `--list-config` are absent so capability detection keeps advertising Kyber
+    /// (algorithm id 8) rather than the IETF composite set.
+    private static let openPGPReadOptions: Set<String> = [
+        "--decrypt",
+        "--verify",
+        "--import",
+        "--import-ownertrust",
+        "--show-keys",
+        "--list-keys",
+        "--list-public-keys",
+        "--list-secret-keys",
+        "--list-sigs",
+        "--check-signatures",
+        "--list-packets",
+        "--check-trustdb",
+        "--export",
+        "--export-secret-key",
+        "--export-secret-keys",
+        "--export-secret-subkeys",
+        "--export-ownertrust",
+        "--export-ssh-key",
+        "--encrypt",
+        "--sign",
+        "--clearsign",
+        "--detach-sign",
+        "--sign-key",
+        "--lsign-key",
+        "--gen-revoke",
+        "--desig-revoke",
+        "--quick-revoke-key",
+        "--quick-set-expire",
+        "--quick-set-ownertrust",
+        "--quick-add-uid",
+        "--change-passphrase",
+        "--passwd",
+        "--delete-keys",
+        "--delete-secret-keys",
+        "--delete-secret-key",
+        "--delete-secret-and-public-key",
+        "--recv-keys",
+        "--fetch-keys",
+        "--locate-keys",
+        "--search-keys",
+        "--send-keys",
+        "--edit-key"
+    ]
+
+    /// Prepend `--allow-9980` when a command reads or uses existing OpenPGP data.
+    /// Explicit key generation (`pqc`, `--gen-key`, `--quick-add-key`) is unchanged.
+    /// Encrypting to a LibrePGP Kyber key still emits algorithm id 8; the flag only
+    /// additionally allows RFC 9980 keys and ciphertext to be consumed.
+    static func applyingRFC9980ReadPolicy(to arguments: [String]) -> [String] {
+        if arguments.contains(rfc9980ReadOption) {
+            return arguments
+        }
+        if arguments.contains(where: { keyGenerationOptions.contains($0) }) {
+            return arguments
+        }
+        guard arguments.contains(where: { openPGPReadOptions.contains($0) }) else {
+            return arguments
+        }
+        return [rfc9980ReadOption] + arguments
+    }
+
     static func postQuantumHybridKeyGenerationArguments(userID: String) -> [String] {
         [
             "--batch",
