@@ -4,7 +4,7 @@
 
 Moaiy helps you protect your important information through simple, easy actions.
 
-Moaiy is an open-source macOS app for encryption and recovery workflows, designed with a native SwiftUI experience.
+Moaiy is a source-available macOS app for encryption and recovery workflows, designed with a native SwiftUI experience. The public source is published so that anyone can inspect and review the code.
 
 **[Chinese Version](./README_CN.md)**
 
@@ -151,12 +151,17 @@ moaiy/
 ├── CONTRIBUTING.md
 ├── DISCLAIMER.md
 ├── README_CN.md
-└── LICENSE
+├── LICENSE
+├── THIRD_PARTY_NOTICES.md
+├── TRADEMARKS.md
+└── LICENSES/
 ```
 
 ## Documentation
 
-- [Contributing Guide](./CONTRIBUTING.md)
+- [Source Review & Feedback](./CONTRIBUTING.md)
+- [Trademark Policy](./TRADEMARKS.md)
+- [Third-Party Notices](./THIRD_PARTY_NOTICES.md)
 - [Documentation Index](./doc/README.md)
 - [v1.0.0 Release Validation Summary](./doc/v1.0.0-release-validation-summary.md)
 - [v1.0.0 Comprehensive Test Plan](./doc/v1.0.0-comprehensive-test-plan.md)
@@ -180,7 +185,13 @@ If you discover a security issue, use private disclosure channels described in
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+Moaiy is **source-available**. Starting with the next release after `v1.0.7`, Moaiy itself is licensed under the [Elastic License 2.0 (ELv2)](./LICENSE) (`SPDX-License-Identifier: Elastic-2.0`). See [LICENSE](./LICENSE).
+
+- Historical releases through `v1.0.7` remain available under the original MIT License.
+- Bundled third-party components, including GnuPG, Libgcrypt, and other libraries in `gpg.bundle`, plus `ScopeOne-Regular.ttf`, remain governed strictly by their own original licenses (GPL-3.0, LGPL, SIL OFL 1.1, and other upstream terms). Those components are not relicensed under ELv2, and ELv2 does not add restrictions to them. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and [`LICENSES/`](./LICENSES/).
+- The public source is published for external security review and code review. External pull requests are not accepted. See [CONTRIBUTING.md](./CONTRIBUTING.md).
+- The Moaiy name, logo, app icon, official signed binaries, and official update channels are covered by [TRADEMARKS.md](./TRADEMARKS.md).
+- Hardware Key Management（硬件密钥管理）, covering YubiKey and other OpenPGP smartcards, is the designated name for the planned paid feature set. This repository change does not implement that feature.
 
 ## Disclaimer
 

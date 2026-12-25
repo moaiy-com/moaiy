@@ -4,7 +4,7 @@
 
 Moaiy 帮你通过简单、易操作的步骤保护重要信息。
 
-Moaiy 是一个开源的 macOS 原生应用，专注于加密与恢复工作流，使用 SwiftUI 构建。
+Moaiy 是一款源码公开可审查（source-available）的 macOS 原生应用，专注于加密与恢复工作流，使用 SwiftUI 构建。公开源码供任何人检查与审查。
 
 **[English Version](./README.md)**
 
@@ -151,12 +151,17 @@ moaiy/
 ├── CONTRIBUTING.md
 ├── DISCLAIMER.md
 ├── README_CN.md
-└── LICENSE
+├── LICENSE
+├── THIRD_PARTY_NOTICES.md
+├── TRADEMARKS.md
+└── LICENSES/
 ```
 
 ## 文档
 
-- [贡献指南](./CONTRIBUTING.md)
+- [源码审查与反馈](./CONTRIBUTING.md)
+- [商标政策](./TRADEMARKS.md)
+- [第三方声明](./THIRD_PARTY_NOTICES.md)
 - [文档索引](./doc/README.md)
 - [v1.0.0 发布验证总结](./doc/v1.0.0-release-validation-summary.md)
 - [v1.0.0 综合测试计划](./doc/v1.0.0-comprehensive-test-plan.md)
@@ -179,7 +184,13 @@ moaiy/
 
 ## 许可证
 
-MIT，详见 [LICENSE](./LICENSE)。
+Moaiy 为**源码公开可审查（source-available）**软件。自 `v1.0.7` 之后的下一发行版起，Moaiy 自身采用 [Elastic License 2.0 (ELv2)](./LICENSE)（`SPDX-License-Identifier: Elastic-2.0`）。详见 [LICENSE](./LICENSE)。
+
+- 截至 `v1.0.7`（含）的历史发行版仍按原 MIT 许可证提供。
+- 捆绑的第三方组件，包括 `gpg.bundle` 中的 GnuPG、Libgcrypt 及其他库，以及 `ScopeOne-Regular.ttf`，仍严格适用其各自的原始许可证（GPL-3.0、LGPL、SIL OFL 1.1 及其他上游条款）。这些组件不会改授为 ELv2，ELv2 也不会对其附加额外限制。详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 与 [`LICENSES/`](./LICENSES/)。
+- 公开源码仅供外部安全审查与代码审查，不接受外部 Pull Request。详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+- Moaiy 名称、Logo、应用图标、官方签名二进制与官方更新通道适用 [TRADEMARKS.md](./TRADEMARKS.md)。
+- 硬件密钥管理（Hardware Key Management，支持 YubiKey 及其他 OpenPGP 智能卡）是规划中付费功能的指定名称。本次仓库变更不实现该功能。
 
 ## 免责声明
 

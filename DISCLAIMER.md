@@ -1,6 +1,6 @@
 # Disclaimer
 
-This project is provided under the MIT License and is intended for general-purpose OpenPGP (GPG) key management and encryption workflows. By using this software, you acknowledge and agree to the following:
+This project is provided under the Elastic License 2.0 (ELv2) for Moaiy itself, starting with the next release after `v1.0.7`. Historical releases through `v1.0.7` remain under the original MIT License. Bundled third-party components remain under their own original licenses. Moaiy is intended for general-purpose OpenPGP (GPG) key management and encryption workflows. By using this software, you acknowledge and agree to the following:
 
 ## 1. No Guarantee of Security Outcomes
 
