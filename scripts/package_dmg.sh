@@ -167,6 +167,9 @@ if [[ -z "${APP_PATH:-}" || ! -d "$APP_PATH" ]]; then
   exit 1
 fi
 
+# Copy licenses before helper signing so a later parent-app reseal covers them.
+"$ROOT_DIR/scripts/copy_distribution_licenses.sh" "$APP_PATH/Contents/Resources"
+
 if [[ -d "$APP_PATH/Contents/Resources/gpg.bundle" ]]; then
   "$ROOT_DIR/scripts/sign_embedded_gpg_bundle.sh" "$APP_PATH/Contents/Resources/gpg.bundle"
 fi
@@ -194,6 +197,7 @@ trap cleanup EXIT
 
 cp -R "$APP_PATH" "$STAGE_DIR/"
 ln -s /Applications "$STAGE_DIR/Applications"
+"$ROOT_DIR/scripts/copy_distribution_licenses.sh" "$STAGE_DIR"
 
 echo "Creating DMG..."
 hdiutil create \

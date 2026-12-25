@@ -1,0 +1,74 @@
+name: Close External Pull Requests
+
+# pull_request_target is required so this workflow can comment on and close
+# pull requests from forks. It must never check out or execute untrusted PR
+# code. Only metadata from the event payload and the GitHub API is used.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-external-prs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Close pull requests from non-allowlisted authors
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          AUTHOR_TYPE: ${{ github.event.pull_request.user.type }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+
+          allowlisted_logins=(
+            "${OWNER}"
+            "tau-gast"
+            "Taugast"
+            "dependabot[bot]"
+            "github-actions[bot]"
+            "renovate[bot]"
+          )
+
+          is_allowlisted=false
+          for login in "${allowlisted_logins[@]}"; do
+            if [[ "${AUTHOR}" == "${login}" ]]; then
+              is_allowlisted=true
+              break
+            fi
+          done
+
+          if [[ "${is_allowlisted}" == false ]]; then
+            if gh api --silent "repos/${REPO}/collaborators/${AUTHOR}" >/dev/null 2>&1; then
+              is_allowlisted=true
+            fi
+          fi
+
+          if [[ "${is_allowlisted}" == false ]]; then
+            if gh api --silent "orgs/${OWNER}/members/${AUTHOR}" >/dev/null 2>&1; then
+              is_allowlisted=true
+            fi
+          fi
+
+          if [[ "${is_allowlisted}" == true ]]; then
+            echo "Author ${AUTHOR} is allowlisted; leaving PR #${PR_NUMBER} open."
+            exit 0
+          fi
+
+          comment_body="$(printf '%s\n' \
+            "Thank you for taking the time to look at Moaiy." \
+            "" \
+            "This repository publishes source for external security review and code review. External pull requests are not accepted, so this pull request is being closed automatically." \
+            "" \
+            "Please send bug reports and review feedback through GitHub Issues. Please report security vulnerabilities privately to security@moaiy.com." \
+            "" \
+            "感谢你关注 Moaiy。本仓库公开源码仅供外部安全审查与代码审查，不接受外部 Pull Request，因此这条 PR 已被自动关闭。缺陷与审查反馈请提交 GitHub Issue；安全漏洞请私下发送至 security@moaiy.com。")"
+
+          gh pr comment "${PR_NUMBER}" --repo "${REPO}" --body "${comment_body}"
+          gh pr close "${PR_NUMBER}" --repo "${REPO}"
+          echo "Closed external PR #${PR_NUMBER} from ${AUTHOR} (${AUTHOR_TYPE})."

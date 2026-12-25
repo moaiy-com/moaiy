@@ -1,0 +1,17 @@
+name: General feedback
+description: Usability notes, questions, or feature requests. External pull requests are not accepted.
+title: "[Feedback]: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the feedback. Please use GitHub Issues rather than pull requests.
+        Security vulnerabilities belong at `security@moaiy.com`.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: Describe the request or observation. Do not include secrets, private keys, or passphrases.
+    validations:
+      required: true

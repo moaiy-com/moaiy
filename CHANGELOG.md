@@ -7,6 +7,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+- Relicensed Moaiy itself as source-available under the Elastic License 2.0 (ELv2), effective from the next release after `v1.0.7`. Releases through `v1.0.7` remain under the original MIT License. Bundled third-party components keep their original GPL / LGPL / OFL licenses.
+- Published source is for external security and code review. External pull requests are not accepted.
+- Added SPDX copyright headers, third-party license full texts, trademark policy, and license files in the app bundle and DMG.
+
+### Changed (zh-Hans)
+- Moaiy 自身改为源码公开可审查（source-available），自 `v1.0.7` 之后的下一发行版起适用 Elastic License 2.0（ELv2）。截至 `v1.0.7`（含）的发行版仍按原 MIT 许可证提供。捆绑的第三方组件继续适用其原始 GPL / LGPL / OFL 许可证。
+- 公开源码仅供外部安全审查与代码审查，不接受外部 Pull Request。
+- 补充 SPDX 版权头、第三方许可证全文、商标政策，以及随 App 与 DMG 分发的许可证文件。
+
 ## [1.0.7] - 2026-12-09
 
 ### Changed

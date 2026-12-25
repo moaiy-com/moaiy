@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Taugast / Moaiy
+// SPDX-License-Identifier: Elastic-2.0
+
 //
 //  Color+Theme.swift
 //  Moaiy
