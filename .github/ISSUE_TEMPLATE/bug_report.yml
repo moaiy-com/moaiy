@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a defect in Moaiy. Do not include secrets, private keys, or passphrases.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Public source is published for review. External pull requests are not accepted.
+        If this is a security vulnerability, stop and email `security@moaiy.com` instead.
+  - type: input
+    id: version
+    attributes:
+      label: Moaiy version
+      description: App version or commit, for example `v1.0.7`.
+      placeholder: v1.0.7
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 15.x
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the bug and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Steps that reproduce the problem. Do not paste private keys, passphrases, or decrypted secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Logs or screenshots with secrets removed.
+    validations:
+      required: false

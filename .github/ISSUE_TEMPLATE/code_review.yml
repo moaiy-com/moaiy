@@ -1,0 +1,37 @@
+name: Security or code-review feedback
+description: Share a non-sensitive review finding about the public source. Report exploitable vulnerabilities privately.
+title: "[Review]: "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public source is published for security review and code review. External pull requests are not accepted.
+        If the finding is an exploitable vulnerability, do **not** file it here. Email `security@moaiy.com` and follow SECURITY.md.
+  - type: input
+    id: location
+    attributes:
+      label: File or area
+      description: Path, function, or product area under review.
+      placeholder: Moaiy/Services/GPGService.swift
+    validations:
+      required: true
+  - type: textarea
+    id: finding
+    attributes:
+      label: Finding
+      description: What you observed, why it matters, and any suggested remediation. Do not include secrets.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Suspected severity
+      options:
+        - Informational
+        - Low
+        - Medium
+        - High
+        - Unsure / please triage
+    validations:
+      required: true

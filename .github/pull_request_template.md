@@ -1,3 +1,5 @@
+> External pull requests are not accepted. Public source is published for security review and code review. Please use GitHub Issues for bugs and feedback, and `security@moaiy.com` for vulnerability reports. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 ## Summary
 <!-- What and why, 1–3 sentences. -->
 
@@ -21,7 +23,7 @@ Sensitive paths touched (require owner review, see REVIEW.md):
 - [ ] Entitlements
 - [ ] `.github/workflows/**`
 - [ ] Xcode signing settings / `Moaiy/Config/*.xcconfig` / version
-- [ ] Licensing (`LICENSE`, `THIRD_PARTY_NOTICES.md`)
+- [ ] Licensing (`LICENSE`, `THIRD_PARTY_NOTICES.md`, `TRADEMARKS.md`, `LICENSES/`)
 - [ ] None
 
 ## How to revert

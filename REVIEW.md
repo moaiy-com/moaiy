@@ -16,7 +16,7 @@ For human and AI reviewers of Moaiy pull requests. Keep reviews focused on what 
 - `Moaiy/Resources/Entitlements.entitlements`, `Moaiy/Resources/GPGHelper.entitlements`, `MoaiySandboxTest/MoaiySandboxTest/Entitlements.entitlements`
 - `.github/workflows/**`, `.github/CODEOWNERS`
 - `Moaiy/Moaiy.xcodeproj/project.pbxproj` (signing settings), `Moaiy/Config/*.xcconfig` (signing, version)
-- `CHANGELOG.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `SECURITY.md`
+- `CHANGELOG.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md`, `TRADEMARKS.md`, `LICENSES/**`, `SECURITY.md`, `CONTRIBUTING.md`
 
 AI review may comment on these but never counts as approval.
 
