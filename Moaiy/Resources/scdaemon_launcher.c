@@ -1,4 +1,9 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Taugast / Moaiy
+ * SPDX-License-Identifier: Elastic-2.0
+ */
+
+/*
  * Thin CFBundleExecutable for MoaiyScdaemon.app.
  *
  * A sandboxed parent opens this helper through CoreServicesUIAgent, which

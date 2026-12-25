@@ -1,4 +1,9 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Taugast / Moaiy
+ * SPDX-License-Identifier: Elastic-2.0
+ */
+
+/*
  * moaiy-pinentry.c
  *
  * Minimal Assuan pinentry for sandboxed OpenPGP card decrypt.

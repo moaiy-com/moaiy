@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Taugast / Moaiy
+// SPDX-License-Identifier: Elastic-2.0
+
 //
 //  StreamingCryptoPipeline.swift
 //  Moaiy
